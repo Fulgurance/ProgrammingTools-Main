@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/lu-zero/cargo-c
 DEPENDENCIES
-        @ProgrammingLanguages-Main:Rust>=1.71.1
+        @ProgrammingLanguages-Main:Rust>=1.98.0
 KERNELDEPENDENCIES
 OPTIONS
 UNIQUEDEPENDENCIES
