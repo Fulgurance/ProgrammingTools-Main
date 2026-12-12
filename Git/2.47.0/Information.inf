@@ -11,6 +11,7 @@ DESCRIPTION
 WEBSITE
     https://git-scm.com/
 DEPENDENCIES
+        @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
         @SystemBase-Main:SystemBase>=0.2.0
 KERNELDEPENDENCIES
 OPTIONS
