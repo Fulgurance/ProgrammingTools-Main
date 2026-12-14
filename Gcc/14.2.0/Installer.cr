@@ -193,7 +193,7 @@ class Target < ISM::Software
                         type:   :symbolicLinkByOverwrite)
         end
 
-        if option("Pass3") || !passEnabled
+        if option("Pass3")
             makeLink(   target: "gcc",
                         path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/cc",
                         type:   :symbolicLink)
