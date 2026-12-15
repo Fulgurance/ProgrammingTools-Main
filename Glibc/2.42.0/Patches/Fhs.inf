@@ -1,0 +1,16 @@
+ID
+    Fhs
+DATE
+    2013-02-11
+TITLE
+    This patch removes references to /var/db directory which is not part
+DESCRIPTION
+    This patch removes references to /var/db directory which is not part
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    5b24f292cc87a133f45d743a95a8e706884e05ccf68024a0a88c0605c437928e111498feebca0259581da12d1ddb8e24726a67428e590240a1cbae48f7c2cc35
+ORDER
+    20
+STRIPLEVEL
+    1

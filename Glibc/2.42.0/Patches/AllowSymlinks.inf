@@ -1,0 +1,14 @@
+ID
+    AllowSymlinks
+TITLE
+    Allow Symlinks
+DESCRIPTION
+    Changes sysdeps/unix/sysv/linux/configure, sysdeps/unix/sysv/linux/configure.ac.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    691530573d584a075b556cd668ec18e0f2f04da19e69f422c05b7910b4dbafd353277033d0d03ac959001e721be372fce57955c0803146f10061ff86d3171adf
+ORDER
+    10
+STRIPLEVEL
+    1
