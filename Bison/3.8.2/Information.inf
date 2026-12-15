@@ -22,11 +22,10 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
-    active: false
     dependencies:
         @Utilities-Main:Gettext>=0.22.0(Pass1)
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

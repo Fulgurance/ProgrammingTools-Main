@@ -1,0 +1,38 @@
+PORT
+    ProgrammingTools-Main
+NAME
+    Pip
+VERSION
+    24.2.0
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Package installer for Python
+WEBSITE
+    https://pip.pypa.io/
+DEPENDENCIES
+KERNELDEPENDENCIES
+OPTIONS
+    name: Python-3.12
+    description: Enable python-3.12 support
+    dependencies:
+        @ProgrammingLanguages-Main:Python>=3.12.0 ~ <3.13.0
+    kernelDependencies:
+
+    name: Python-3.13
+    description: Enable python-3.13 support
+    dependencies:
+        @ProgrammingLanguages-Main:Python>=3.13.0 ~ <3.14.0
+    kernelDependencies:
+
+UNIQUEDEPENDENCIES
+OPTIONGROUPS
+    name: Python
+    default: Python-3.13
+    minimum: 1
+    maximum: unlimited
+    options:
+        Python-3.12
+        Python-3.13
+
+ALLOWCODEPENDENCIES

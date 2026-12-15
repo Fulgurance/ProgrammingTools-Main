@@ -24,11 +24,10 @@ OPTIONS
 
     name: Valgrind
     description: Enable valgrind support
-    active: false
     dependencies:
         @Utilities-Main:Valgrind>=3.21.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

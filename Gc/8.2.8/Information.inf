@@ -16,11 +16,10 @@ KERNELDEPENDENCIES
 OPTIONS
     name: LibatomicOps
     description: Enable LibatomicOps support
-    active: false
     dependencies:
         @BaseLibraries-Main:LibatomicOps>=7.8.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

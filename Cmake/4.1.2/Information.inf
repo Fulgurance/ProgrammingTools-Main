@@ -19,18 +19,16 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Gcc
     description: Enable gcc support
-    active: false
     dependencies:
         @ProgrammingTools-Main:Gcc>=13.2.0
     kernelDependencies:
 
     name: Qtbase
     description: Enable qtbase support
-    active: false
     dependencies:
         @QtLibraries-Main:Qtbase>=5.0.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
