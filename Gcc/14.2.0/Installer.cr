@@ -1,16 +1,12 @@
 class Target < ISM::Software
 
-    def setup
+    def download
         super
 
         if option("Pass1") || option("Pass3")
-            @additions = [  dependency("@BaseLibraries-Main:Mpfr").sourcesLink,
-                            dependency("@BaseLibraries-Main:Gmp").sourcesLink,
-                            dependency("@BaseLibraries-Main:Mpc").sourcesLink]
-
-            @additionsPublicKeys = [dependency("@BaseLibraries-Main:Mpfr").sourcesPublicKeyLink,
-                                    dependency("@BaseLibraries-Main:Gmp").sourcesPublicKeyLink,
-                                    dependency("@BaseLibraries-Main:Mpc").sourcesPublicKeyLink]
+            downloadAddition(software: "@BaseLibraries-Main:Mpfr")
+            downloadAddition(software: "@BaseLibraries-Main:Gmp")
+            downloadAddition(software: "@BaseLibraries-Main:Mpc")
         end
     end
 
