@@ -1,0 +1,22 @@
+VULNERABILITIES
+    ENTRY
+        ID
+            CVE-2025-26519
+        TITLE
+            Invalid input handling in the EUC-KR decoder
+        SEVERITY
+            high
+        SCORE
+            8.1
+        DATE
+            2025-02-14
+        REFERENCEURL
+            https://ubuntu.com/security/CVE-2025-26519
+        AFFECTEDVERSIONS
+            1.2.5
+        REQUIREDPATCHES
+            CVE-2025-26519-1
+            CVE-2025-26519-2
+        PATCHCHECKSUMS
+            5deaaa59f42277df4e0d58ac9159ee89db7ae3a34ea255bc091fec4dbfcc5f0c16d84d18d717cbf590c27e925445f3fb2334ca93af1a983ac59935b9cc3f9f2a
+            19d6e5adc315da9dd733dd91263b10ad98b35b28f7d3f1a40cb89afbcb6ee8827a7e8b56cb1cad2e222d55fc38b27949d6590b602a217863c6e9a936ff83aeeb
