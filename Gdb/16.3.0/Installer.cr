@@ -13,7 +13,7 @@ class Target < ISM::Software
                                     --with-system-readline  \
                                     --with-python=\"${PYTHON}\"",
                         path:       buildDirectoryPath,
-                        environment: {"LDFLAGS" => "#{ENV["LDFLAGS"]?} -Wl,-rpath,/usr/lib/python/default-lib3"})
+                        environment: {"LDFLAGS" => "#{ENV["LDFLAGS"]?} -Wl,-rpath,${PYTHON%/bin/*}/lib"})
     end
     
     def build
