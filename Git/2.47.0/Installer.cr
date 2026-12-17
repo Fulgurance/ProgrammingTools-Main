@@ -12,7 +12,7 @@ class Target < ISM::Software
         configureSource(arguments:  "--prefix=/usr                  \
                                     --with-gitconfig=/etc/gitconfig \
                                     --with-editor=nano              \
-                                    --with-python=python3",
+                                    --with-python=\"${PYTHON}\"",
                         path:       buildDirectoryPath)
     end
 

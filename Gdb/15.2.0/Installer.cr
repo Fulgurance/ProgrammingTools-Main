@@ -11,7 +11,7 @@ class Target < ISM::Software
 
         configureSource(arguments:  "--prefix=/usr          \
                                     --with-system-readline  \
-                                    --with-python=/usr/bin/python3",
+                                    --with-python=\"${PYTHON}\"",
                         path:       buildDirectoryPath,
                         environment: {"LDFLAGS" => "#{ENV["LDFLAGS"]?} -Wl,-rpath,/usr/lib/python/default-lib3"})
     end

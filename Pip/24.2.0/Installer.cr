@@ -3,7 +3,6 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        # Load Pip from its wheel for each selected interpreter, even on a fresh system.
         @information.options.each do |option|
             if option.active && option.name.starts_with?("Python-")
                 runPythonCommand( arguments:    "-P -S -m pip \
