@@ -150,3 +150,33 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /usr/libexec/getconf/POSIX_V6_LP64_OFF64
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/getconf/POSIX_V7_LP64_OFF64
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/getconf/XBS5_LP64_OFF64
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy

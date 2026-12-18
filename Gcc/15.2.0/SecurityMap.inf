@@ -160,3 +160,73 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /usr/libexec/gcc/x86_64-pc-linux-gnu/15.2.0/install-tools/mkinstalldirs
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/gcc/x86_64-pc-linux-gnu/15.2.0/plugin/gengtype
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/gcc/x86_64-unknown-linux-gnu/15.2.0/install-tools/fixinc.sh
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/gcc/x86_64-unknown-linux-gnu/15.2.0/install-tools/fixincl
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/gcc/x86_64-unknown-linux-gnu/15.2.0/install-tools/mkheaders
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/gcc/x86_64-unknown-linux-gnu/15.2.0/install-tools/mkinstalldirs
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/gcc/x86_64-unknown-linux-gnu/15.2.0/plugin/gengtype
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
