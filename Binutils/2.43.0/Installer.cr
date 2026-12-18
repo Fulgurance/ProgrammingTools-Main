@@ -20,9 +20,9 @@ class Target < ISM::Software
         gprofng = (usingGlibc ? "yes" : "no")
 
         if option("Pass1")
-            configureSource(arguments:  "--prefix=#{Ism.settings.toolsPath}     \
-                                        --with-sysroot=#{Ism.settings.rootPath} \
-                                        --target=#{Ism.settings.chrootSystemTarget}   \
+            configureSource(arguments:  "--prefix=#{toolsPath}     \
+                                        --with-sysroot=#{rootPath} \
+                                        --target=#{chrootSystemTarget}   \
                                         --disable-nls                           \
                                         --enable-gprofng=no                     \
                                         --disable-werror                        \
@@ -33,7 +33,7 @@ class Target < ISM::Software
         elsif option("Pass2")
             configureSource(arguments:  "--prefix=/usr                                                  \
                                         --build=$(../config.guess)                                      \
-                                        --host=#{Ism.settings.chrootSystemTarget}                             \
+                                        --host=#{chrootSystemTarget}                             \
                                         --disable-nls                                                   \
                                         --enable-shared                                                 \
                                         --enable-gprofng=no                                             \
@@ -79,40 +79,40 @@ class Target < ISM::Software
             makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath} install",
                         path:       buildDirectoryPath)
         elsif option("Pass2")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                         path:       buildDirectoryPath)
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libbfd.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf-nobfd.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libopcodes.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libsframe.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.a")
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libbfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf-nobfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libopcodes.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libsframe.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.la")
         else
-            makeSource( arguments:  "tooldir=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+            makeSource( arguments:  "tooldir=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                         path:       buildDirectoryPath)
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libbfd.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf-nobfd.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.a")
 
             if component("C-Library") == "Glibc"
-                deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libgprofng.a")
+                deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libgprofng.a")
             end
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libopcodes.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libsframe.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.a")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.a")
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libbfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libctf-nobfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libopcodes.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/libsframe.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.la")
+            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.la")
         end
     end
 

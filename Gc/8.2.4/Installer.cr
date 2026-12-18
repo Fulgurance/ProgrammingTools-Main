@@ -19,13 +19,13 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man3")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man3")
 
         moveFile(   "#{buildDirectoryPath}doc/gc.man",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man3/gc_malloc.3")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man3/gc_malloc.3")
     end
 
 end

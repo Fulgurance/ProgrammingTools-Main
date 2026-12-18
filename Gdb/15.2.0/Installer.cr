@@ -25,10 +25,10 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} -C gdb install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} -C gdb install",
                     path:       buildDirectoryPath)
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} -C gdbserver install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} -C gdbserver install",
                     path:       buildDirectoryPath)
     end
 

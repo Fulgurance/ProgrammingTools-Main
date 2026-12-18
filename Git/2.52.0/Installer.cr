@@ -23,7 +23,7 @@ class Target < ISM::Software
     
     def prepareInstallation
         super
-        makeSource( arguments:  "perllibdir=/usr/lib/perl5/5.40/site_perl DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "perllibdir=/usr/lib/perl5/5.40/site_perl DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

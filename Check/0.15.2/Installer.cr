@@ -16,7 +16,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "docdir=/usr/share/doc/check-0.15.2 DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "docdir=/usr/share/doc/check-0.15.2 DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

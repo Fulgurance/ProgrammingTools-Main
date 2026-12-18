@@ -5,7 +5,7 @@ class Target < ISM::Software
 
         if option("Pass1")
             configureSource(arguments:  "--prefix=/usr                      \
-                                        --host=#{Ism.settings.chrootSystemTarget} \
+                                        --host=#{chrootSystemTarget} \
                                         --build=$(build-aux/config.guess)",
                             path:       buildDirectoryPath)
         else
@@ -23,7 +23,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

@@ -15,7 +15,7 @@ class Target < ISM::Software
                                                  --no-cache-dir \
                                                  --no-compile \
                                                  --no-warn-script-location \
-                                                 --root #{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} \
+                                                 --root #{builtSoftwareDirectoryPath}#{rootPath} \
                                                  pip-24.2-py3-none-any.whl",
                                   path:         mainWorkDirectoryPath,
                                   environment:  {"PYTHONPATH" => "#{mainWorkDirectoryPath}/pip-24.2-py3-none-any.whl",

@@ -22,11 +22,11 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         makeLink(   target: "node",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/doc/#{versionName}",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/doc/#{versionName}",
                     type:   :symbolicLinkByOverwrite)
     end
 

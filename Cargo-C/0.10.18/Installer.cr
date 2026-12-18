@@ -15,19 +15,19 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
 
         copyFile(   "#{buildDirectoryPath}/target/release/cargo-capi",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/cargo-capi")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-capi")
 
         copyFile(   "#{buildDirectoryPath}/target/release/cargo-cbuild",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/cargo-cbuild")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-cbuild")
 
         copyFile(   "#{buildDirectoryPath}/target/release/cargo-cinstall",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/cargo-cinstall")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-cinstall")
 
         copyFile(   "#{buildDirectoryPath}/target/release/cargo-ctest",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/cargo-ctest")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-ctest")
     end
 
 end

@@ -6,7 +6,7 @@ class Target < ISM::Software
 
         if option("Pass1")
             makeLink(   target: "ld-musl-x86_64.so.1",
-                        path:   "#{Ism.settings.rootPath}/lib64/ld-lsb-x86-64.so.3",
+                        path:   "#{rootPath}/lib64/ld-lsb-x86-64.so.3",
                         type:   :symbolicLinkByOverwrite)
         end
     end
@@ -16,7 +16,7 @@ class Target < ISM::Software
 
         if option("Pass1")
             configureSource(arguments:  "--prefix=/usr                      \
-                                        --host=#{Ism.settings.chrootSystemTarget} \
+                                        --host=#{chrootSystemTarget} \
                                         --disable-warnings                  \
                                         --enable-shared                     \
                                         --enable-static",
@@ -39,14 +39,14 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc")
 
         makeLink(   target: "/lib64/ld-musl-x86_64.so.1",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/ldd",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/ldd",
                     type:   :symbolicLinkByOverwrite)
 
         ldData = <<-CODE
@@ -55,7 +55,7 @@ class Target < ISM::Software
         /usr/lib
         /usr/lib64
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/etc/ld-musl-x86_64.path",ldData)
+        fileWriteData("#{builtSoftwareDirectoryPath}/#{rootPath}/etc/ld-musl-x86_64.path",ldData)
     end
 
 end

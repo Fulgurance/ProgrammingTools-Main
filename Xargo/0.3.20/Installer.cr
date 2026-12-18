@@ -10,10 +10,10 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
 
         copyFile(   "#{buildDirectoryPath}/target/release/xargo",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/xargo")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/xargo")
     end
 
 end

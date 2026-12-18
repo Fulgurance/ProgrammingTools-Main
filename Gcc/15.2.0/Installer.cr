@@ -79,10 +79,10 @@ class Target < ISM::Software
         glibcVersion = "#{softwareMajorVersion(glibcSoftwareName)}.#{softwareMinorVersion(glibcSoftwareName)}"
 
         if option("Pass1")
-            configureSource(arguments:  "--target=#{Ism.settings.chrootSystemTarget}                                                                  \
-                                        --prefix=#{Ism.settings.toolsPath}                                                                      \
+            configureSource(arguments:  "--target=#{chrootSystemTarget}                                                                  \
+                                        --prefix=#{toolsPath}                                                                      \
                                         --with-glibc-version=#{glibcVersion}                                                                    \
-                                        --with-sysroot=#{Ism.settings.rootPath}                                                                 \
+                                        --with-sysroot=#{rootPath}                                                                 \
                                         --with-newlib                                                                                           \
                                         --without-headers                                                                                       \
                                         --enable-default-pie                                                                                    \
@@ -100,22 +100,22 @@ class Target < ISM::Software
                                         --enable-languages=c,c++",
                             path:       buildDirectoryPath)
         elsif option("Pass2")
-            configureSource(arguments:          "--host=#{Ism.settings.chrootSystemTarget}                                \
+            configureSource(arguments:          "--host=#{chrootSystemTarget}                                \
                                                 --build=$(../config.guess)                                          \
-                                                --prefix=#{Ism.settings.rootPath}/usr                               \
+                                                --prefix=#{rootPath}/usr                               \
                                                 #{option("Multilib") ? "--enable-multilib" : "--disable-multilib"}  \
                                                 --disable-nls                                                       \
                                                 --disable-libstdcxx-pch                                             \
-                                                --with-gxx-include-dir=#{Ism.settings.toolsPath}#{Ism.settings.chrootSystemTarget}/include/c++/#{version}",
+                                                --with-gxx-include-dir=#{toolsPath}#{chrootSystemTarget}/include/c++/#{version}",
                             path:               buildDirectoryPath,
                             configureDirectory: "libstdc++-v3")
         elsif option("Pass3")
             configureSource(arguments:  "--build=$(../config.guess)                                                                             \
-                                        --host=#{Ism.settings.chrootSystemTarget}                                                                     \
-                                        --target=#{Ism.settings.chrootSystemTarget}                                                                   \
-                                        LDFLAGS_FOR_TARGET=-L#{buildDirectoryPath}/#{Ism.settings.chrootSystemTarget}/libgcc                          \
+                                        --host=#{chrootSystemTarget}                                                                     \
+                                        --target=#{chrootSystemTarget}                                                                   \
+                                        LDFLAGS_FOR_TARGET=-L#{buildDirectoryPath}/#{chrootSystemTarget}/libgcc                          \
                                         --prefix=/usr                                                                                           \
-                                        --with-build-sysroot=#{Ism.settings.rootPath}                                                           \
+                                        --with-build-sysroot=#{rootPath}                                                           \
                                         --enable-default-pie                                                                                    \
                                         --enable-default-ssp                                                                                    \
                                         --disable-nls                                                                                           \
@@ -156,42 +156,42 @@ class Target < ISM::Software
             makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath} install",
                         path:       buildDirectoryPath)
 
-            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.toolsPath}lib/gcc/#{Ism.settings.chrootSystemTarget}/#{@information.version}/include/limits.h",
+            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{@information.version}/include/limits.h",
                                     fromPath:   mainWorkDirectoryPath + "/gcc/limitx.h")
 
-            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.toolsPath}lib/gcc/#{Ism.settings.chrootSystemTarget}/#{@information.version}/include/limits.h",
+            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{@information.version}/include/limits.h",
                                     fromPath:   mainWorkDirectoryPath + "/gcc/glimits.h")
 
-            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.toolsPath}lib/gcc/#{Ism.settings.chrootSystemTarget}/#{@information.version}/include/limits.h",
+            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{@information.version}/include/limits.h",
                                     fromPath:   mainWorkDirectoryPath + "/gcc/limity.h")
         elsif option("Pass2")
             makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath} install",
                         path:       buildDirectoryPath)
         else
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                         path:       buildDirectoryPath)
         end
 
         if !passEnabled
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/gdb/auto-load/usr/lib")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/bfd-plugins")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/gdb/auto-load/usr/lib")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/bfd-plugins")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib64/*gdb.py",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/gdb/auto-load/usr/lib")
+            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib64/*gdb.py",
+                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/gdb/auto-load/usr/lib")
 
 
             makeLink(   target: "/usr/bin/cpp",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/cpp",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/cpp",
                         type:   :symbolicLink)
 
-            makeLink(   target: "/usr/libexec/gcc/#{Ism.settings.systemTarget}/#{version}/liblto_plugin.so",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/bfd-plugins/liblto_plugin.so",
+            makeLink(   target: "/usr/libexec/gcc/#{systemTarget}/#{version}/liblto_plugin.so",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/bfd-plugins/liblto_plugin.so",
                         type:   :symbolicLinkByOverwrite)
         end
 
         if option("Pass3")
             makeLink(   target: "gcc",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/cc",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cc",
                         type:   :symbolicLink)
         end
     end

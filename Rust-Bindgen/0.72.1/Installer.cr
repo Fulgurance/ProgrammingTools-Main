@@ -10,10 +10,10 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
 
         copyFile(   "#{buildDirectoryPath}/target/release/bindgen",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/bindgen")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/bindgen")
     end
 
 end

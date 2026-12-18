@@ -18,15 +18,15 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
         makeLink(   target: "pkgconf",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/pkg-config",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/pkg-config",
                     type:   :symbolicLink)
 
         makeLink(   target: "pkgconf.1",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/man/man1/pkg-config.1",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/man/man1/pkg-config.1",
                     type:   :symbolicLink)
     end
 

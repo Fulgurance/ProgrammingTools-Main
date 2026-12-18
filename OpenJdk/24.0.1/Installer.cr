@@ -31,16 +31,16 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/opt")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/opt")
 
         moveFile(   "#{buildDirectoryPath}/build/*/images/jdk",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/opt/jdk-#{version}")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}/opt/jdk-#{version}")
 
-        if File.exists?("#{Ism.settings.rootPath}etc/profile.d/jdk.sh")
+        if File.exists?("#{rootPath}etc/profile.d/jdk.sh")
             copyFile(   "/etc/profile.d/jdk.sh",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/jdk.sh")
+                        "#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/jdk.sh")
         else
-            generateEmptyFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/jdk.sh")
+            generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/jdk.sh")
         end
 
         jdkData = <<-CODE
@@ -63,15 +63,15 @@ class Target < ISM::Software
         export _JAVA_OPTIONS
         unset AUTO_CLASSPATH_DIR dir jar _JAVA_OPTIONS
         CODE
-        fileUpdateContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/jdk.sh",jdkData)
+        fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/jdk.sh",jdkData)
 
         makeLink(   target: "/etc/pki/tls/java/cacerts",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/opt/jdk/lib/security/cacerts",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/opt/jdk/lib/security/cacerts",
                     type:   :symbolicLink)
 
         if isGreatestVersion
             makeLink(   target: "jdk-#{version}",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/opt/jdk",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}/opt/jdk",
                         type:   :symbolicLink)
         end
     end

@@ -17,35 +17,35 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         makeLink(   target: "autoconf2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/autoconf",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/autoconf",
                     type:   :symbolicLink)
 
         makeLink(   target: "autoheader2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/autoheader",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/autoheader",
                     type:   :symbolicLink)
 
         makeLink(   target: "autom4te2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/autom4te",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/autom4te",
                     type:   :symbolicLink)
 
         makeLink(   target: "autoreconf2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/autoreconf",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/autoreconf",
                     type:   :symbolicLink)
 
         makeLink(   target: "autoscan2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/autoscan",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/autoscan",
                     type:   :symbolicLink)
 
         makeLink(   target: "autoupdate2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/autoupdate",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/autoupdate",
                     type:   :symbolicLink)
 
         makeLink(   target: "ifnames2.71",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/ifnames",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/ifnames",
                     type:   :symbolicLink)
     end
 
