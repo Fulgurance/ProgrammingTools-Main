@@ -1,7 +1,16 @@
 FILES
     path: /etc/gitconfig
     description: System Git preferences
-    format: git
+    format: ini
+    separator: =
+    comments:
+        #
+        ;
+    caseSensitive: false
+    sectionCaseSensitive: false
+    includes:
+        keyword: include
+        keyword: includeIf
     creatable: true
     entries:
         keyword: defaultBranch
