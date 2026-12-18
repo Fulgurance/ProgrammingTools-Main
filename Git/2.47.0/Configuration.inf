@@ -1,7 +1,7 @@
 FILES
     path: /etc/gitconfig
     description: System Git preferences
-    format: ini
+    format: git
     creatable: true
     entries:
         keyword: defaultBranch
@@ -17,6 +17,84 @@ FILES
             true
             false
             input
+
+        keyword: fileMode
+        section: core
+        description: File mode
+        type: boolean
+
+        keyword: bare
+        section: core
+        description: Bare
+        type: boolean
+
+        keyword: ignoreCase
+        section: core
+        description: Ignore case
+        type: boolean
+
+        keyword: precomposeUnicode
+        section: core
+        description: Precompose unicode
+        type: boolean
+
+        keyword: symlinks
+        section: core
+        description: Symlinks
+        type: boolean
+
+        keyword: protectHFS
+        section: core
+        description: Protect hfs
+        type: boolean
+
+        keyword: protectNTFS
+        section: core
+        description: Protect ntfs
+        type: boolean
+
+        keyword: trustctime
+        section: core
+        description: Trustctime
+        type: boolean
+
+        keyword: quotePath
+        section: core
+        description: Quote path
+        type: boolean
+
+        keyword: excludesFile
+        section: core
+        description: Excludes file
+        type: string
+
+        keyword: attributesFile
+        section: core
+        description: Attributes file
+        type: string
+
+        keyword: whitespace
+        section: core
+        description: Whitespace
+        type: string
+
+        keyword: eol
+        section: core
+        description: Eol
+        type: enumeration
+        values:
+            lf
+            crlf
+            native
+
+        keyword: safecrlf
+        section: core
+        description: Safecrlf
+        type: enumeration
+        values:
+            true
+            false
+            warn
 
         keyword: ui
         section: color
@@ -38,3 +116,159 @@ FILES
             false
             merges
             interactive
+
+        keyword: ff
+        section: pull
+        description: Ff
+        type: enumeration
+        values:
+            true
+            false
+            only
+
+        keyword: default
+        section: push
+        description: Default
+        type: enumeration
+        values:
+            nothing
+            current
+            upstream
+            simple
+            matching
+
+        keyword: followTags
+        section: push
+        description: Follow tags
+        type: boolean
+
+        keyword: autoSetupRemote
+        section: push
+        description: Auto setup remote
+        type: boolean
+
+        keyword: prune
+        section: fetch
+        description: Prune
+        type: boolean
+
+        keyword: pruneTags
+        section: fetch
+        description: Prune tags
+        type: boolean
+
+        keyword: all
+        section: fetch
+        description: All
+        type: boolean
+
+        keyword: writeCommitGraph
+        section: fetch
+        description: Write commit graph
+        type: boolean
+
+        keyword: name
+        section: user
+        description: Name
+        type: string
+
+        keyword: email
+        section: user
+        description: Email
+        type: string
+
+        keyword: useConfigOnly
+        section: user
+        description: Use config only
+        type: boolean
+
+        keyword: verbose
+        section: commit
+        description: Verbose
+        type: boolean
+
+        keyword: status
+        section: commit
+        description: Status
+        type: boolean
+
+        keyword: gpgSign
+        section: commit
+        description: Gpg sign
+        type: boolean
+
+        keyword: autoSquash
+        section: rebase
+        description: Auto squash
+        type: boolean
+
+        keyword: autoStash
+        section: rebase
+        description: Auto stash
+        type: boolean
+
+        keyword: updateRefs
+        section: rebase
+        description: Update refs
+        type: boolean
+
+        keyword: conflictStyle
+        section: merge
+        description: Conflict style
+        type: enumeration
+        values:
+            merge
+            diff3
+            zdiff3
+
+        keyword: stat
+        section: merge
+        description: Stat
+        type: boolean
+
+        keyword: autoStash
+        section: merge
+        description: Auto stash
+        type: boolean
+
+        keyword: algorithm
+        section: diff
+        description: Algorithm
+        type: enumeration
+        values:
+            myers
+            minimal
+            patience
+            histogram
+
+        keyword: auto
+        section: gc
+        description: Auto
+        type: integer
+        minimum: 0
+
+        keyword: autoPackLimit
+        section: gc
+        description: Auto pack limit
+        type: integer
+        minimum: 0
+
+        keyword: autoDetach
+        section: gc
+        description: Auto detach
+        type: boolean
+
+        keyword: showSignature
+        section: log
+        description: Show signature
+        type: boolean
+
+        keyword: autoSetupRebase
+        section: branch
+        description: Auto setup rebase
+        type: enumeration
+        values:
+            never
+            local
+            remote
+            always
