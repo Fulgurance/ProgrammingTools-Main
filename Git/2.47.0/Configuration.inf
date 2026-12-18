@@ -1,0 +1,40 @@
+FILES
+    path: /etc/gitconfig
+    description: System Git preferences
+    format: ini
+    creatable: true
+    entries:
+        keyword: defaultBranch
+        section: init
+        description: Initial branch for new repositories
+        type: string
+
+        keyword: autocrlf
+        section: core
+        description: Line ending conversion
+        type: enumeration
+        values:
+            true
+            false
+            input
+
+        keyword: ui
+        section: color
+        description: Colour output
+        type: enumeration
+        values:
+            auto
+            always
+            never
+            true
+            false
+
+        keyword: rebase
+        section: pull
+        description: Rebase when pulling changes
+        type: enumeration
+        values:
+            true
+            false
+            merges
+            interactive
