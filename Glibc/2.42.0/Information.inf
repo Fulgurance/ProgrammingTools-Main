@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://sourceware.org/glibc/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+    @SystemBase-Main:SystemBase>=0.2.0(Pass3)
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support

@@ -11,12 +11,12 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/binutils/
 DEPENDENCIES
-        @Components-Main:C-Library>=0.2.0
-        @Utilities-Main:File>=5.45.0
-        @Utilities-Main:Flex>=2.6.4
-        @ProgrammingTools-Main:Pkgconf>=2.3.0
-        @BaseLibraries-Main:Zlib>=1.2.13
-        @Archivers-Main:Zstd>=1.5.6
+    @Components-Main:C-Library>=0.2.0
+    @Utilities-Main:File>=5.45.0
+    @Utilities-Main:Flex>=2.6.4
+    @ProgrammingTools-Main:Pkgconf>=2.3.0
+    @BaseLibraries-Main:Zlib>=1.2.13
+    @Archivers-Main:Zstd>=1.5.6
 OPTIONS
     name: Multilib
     description: Enable multilib support

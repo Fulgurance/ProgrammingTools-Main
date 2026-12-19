@@ -11,5 +11,5 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/dejagnu/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
-        @Utilities-Main:Expect>=5.45.4
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Utilities-Main:Expect>=5.45.4

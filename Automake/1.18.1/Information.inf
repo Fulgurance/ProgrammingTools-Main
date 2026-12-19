@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/automake/
 DEPENDENCIES
-        @ProgrammingTools-Main:Autoconf>=2.71.0
+    @ProgrammingTools-Main:Autoconf>=2.71.0

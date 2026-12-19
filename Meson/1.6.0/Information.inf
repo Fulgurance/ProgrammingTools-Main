@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://pypi.org/project/meson/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0(Pass2)
+    @SystemBase-Main:SystemBase>=0.2.0(Pass2)
 OPTIONS
     name: Python-3.12
     description: Enable python-3.12 support

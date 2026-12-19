@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.hboehm.info/gc/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0
 OPTIONS
     name: LibatomicOps
     description: Enable LibatomicOps support

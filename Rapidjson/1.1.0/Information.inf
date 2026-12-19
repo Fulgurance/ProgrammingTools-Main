@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://github.com/Tencent/rapidjson/
 DEPENDENCIES
-        @ProgrammingTools-Main:Cmake>=3.27.2
+    @ProgrammingTools-Main:Cmake>=3.27.2

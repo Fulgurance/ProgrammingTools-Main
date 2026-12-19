@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://github.com/pkgconf/pkgconf
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+    @SystemBase-Main:SystemBase>=0.2.0(Pass3)

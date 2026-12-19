@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://nodejs.org
 DEPENDENCIES
-        @Utilities-Main:Which>=2.21.0
+    @Utilities-Main:Which>=2.21.0
 OPTIONS
     name: C-Ares
     description: Enable C-Ares support
