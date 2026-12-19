@@ -7,13 +7,8 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Build and install C-compatible libraries 
+    Build and install C-compatible libraries
 WEBSITE
     https://github.com/lu-zero/cargo-c
 DEPENDENCIES
         @ProgrammingLanguages-Main:Rust>=1.71.1
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

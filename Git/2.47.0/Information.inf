@@ -13,58 +13,45 @@ WEBSITE
 DEPENDENCIES
         @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
         @SystemBase-Main:SystemBase>=0.2.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Curl
     description: Enable curl support to use Git over http, https, ftp or ftps
     active: true
     dependencies:
         @NetworkingLibraries-Main:Curl>=8.2.1
-    kernelDependencies:
 
     name: Gnupg
     description: Enable gnupg support to sign Git commits or tags, or verify signatures
     active: true
     dependencies:
         @SecuritySoftwares-Main:Gnupg>=2.4.3
-    kernelDependencies:
 
     name: Openssh
     description: Enable openssh support
     dependencies:
         @NetworkingSoftwares-Main:Openssh>=9.4.0+p1
-    kernelDependencies:
 
     name: Pcre2
     description: Enable pcre2 support
     dependencies:
         @BaseLibraries-Main:Pcre2>=10.42.0
-    kernelDependencies:
 
     name: Subversion
     description: Enable subversion support
     dependencies:
         @ProgrammingTools-Main:Subversion>=1.14.2
-    kernelDependencies:
 
     name: Tk
     description: Enable tk support
     dependencies:
         @GraphicsLibraries-Main:Tk>=8.6.13
-    kernelDependencies:
 
     name: Valgrind
     description: Enable valgrind support
     dependencies:
         @Utilities-Main:Valgrind>=3.21.0
-    kernelDependencies:
 
     name: Io-Socket-Openssl
     description: Enable io-socket-openssl support
     dependencies:
         @NetworkingLibraries-Main:Io-Socket-Openssl>=2.83.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

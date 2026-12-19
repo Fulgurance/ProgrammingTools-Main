@@ -12,8 +12,3 @@ WEBSITE
     https://github.com/rust-lang/rust-bindgen
 DEPENDENCIES
         @ProgrammingLanguages-Main:Rust>=1.71.1
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

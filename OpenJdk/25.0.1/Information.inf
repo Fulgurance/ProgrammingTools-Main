@@ -17,11 +17,6 @@ DEPENDENCIES
         @Utilities-Main:Lcms2>=2.16.0
         @BaseLibraries-Main:Zlib>=1.3.1
         @Utilities-Main:Cups>=2.4.11
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: JAVA_HOME
     value: /opt/jdk-${version}

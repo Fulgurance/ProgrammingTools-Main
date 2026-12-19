@@ -12,8 +12,3 @@ WEBSITE
     https://invent.kde.org/frameworks/extra-cmake-modules
 DEPENDENCIES
         @ProgrammingTools-Main:Cmake>=3.27.2
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

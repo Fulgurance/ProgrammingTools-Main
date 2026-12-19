@@ -19,14 +19,8 @@ DEPENDENCIES
         @Utilities-Main:Gettext>=0.22.5
         @Utilities-Main:Grep>=3.11.0
         @Utilities-Main:Sed>=4.9.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @Archivers-Main:Gzip>=1.12.0(Pass1)
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

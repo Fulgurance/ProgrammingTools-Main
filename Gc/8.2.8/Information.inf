@@ -12,14 +12,8 @@ WEBSITE
     https://www.hboehm.info/gc/
 DEPENDENCIES
         @SystemBase-Main:SystemBase>=0.2.0
-KERNELDEPENDENCIES
 OPTIONS
     name: LibatomicOps
     description: Enable LibatomicOps support
     dependencies:
         @BaseLibraries-Main:LibatomicOps>=7.8.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

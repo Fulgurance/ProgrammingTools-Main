@@ -12,8 +12,3 @@ WEBSITE
     https://github.com/ninja-build/ninja
 DEPENDENCIES
         @ProgrammingLanguages-Main:Python>=3.12.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

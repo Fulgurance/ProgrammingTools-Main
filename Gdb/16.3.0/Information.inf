@@ -13,21 +13,14 @@ WEBSITE
 DEPENDENCIES
         @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
         @SystemBase-Main:SystemBase>=0.2.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Six
     description: Enable six support
     active: true
     dependencies:
         @BaseLibraries-Main:Six>=1.16.0
-    kernelDependencies:
 
     name: Valgrind
     description: Enable valgrind support
     dependencies:
         @Utilities-Main:Valgrind>=3.21.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

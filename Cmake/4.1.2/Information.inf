@@ -15,23 +15,16 @@ DEPENDENCIES
         @BaseLibraries-Main:Libarchive>=3.7.1
         @NetworkingLibraries-Main:Nghttp2>=1.55.1
         @NetworkingLibraries-Main:Curl>=8.2.1
-KERNELDEPENDENCIES
 OPTIONS
     name: Gcc
     description: Enable gcc support
     dependencies:
         @ProgrammingTools-Main:Gcc>=13.2.0
-    kernelDependencies:
 
     name: Qtbase
     description: Enable qtbase support
     dependencies:
         @QtLibraries-Main:Qtbase>=5.0.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: CMAKE
     value: /usr/bin/cmake

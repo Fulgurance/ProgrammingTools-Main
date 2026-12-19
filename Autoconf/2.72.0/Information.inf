@@ -12,8 +12,3 @@ WEBSITE
     https://www.gnu.org/software/autoconf/
 DEPENDENCIES
         @SystemBase-Main:SystemBase>=0.2.0(Pass3)
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

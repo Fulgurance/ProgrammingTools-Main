@@ -12,17 +12,14 @@ WEBSITE
     https://sourceware.org/glibc/
 DEPENDENCIES
         @SystemBase-Main:SystemBase>=0.2.0(Pass3)
-KERNELDEPENDENCIES
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support
-    dependencies:
     kernelDependencies:
         CONFIG_IA32_EMULATION
 
     name: x32Bits
     description: Enable x32 bits support
-    dependencies:
     kernelDependencies:
         CONFIG_X86_X32
 
@@ -30,8 +27,3 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @Components-Main:Kernel-Sources>=0.0.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
