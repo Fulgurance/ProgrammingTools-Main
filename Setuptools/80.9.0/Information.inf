@@ -24,7 +24,6 @@ OPTIONS
         @ProgrammingTools-Main:Pip>=24.2.0(Python-3.13)
 OPTIONGROUPS
     name: Python
-    default: Python-3.13
     minimum: 1
     maximum: unlimited
     options:
