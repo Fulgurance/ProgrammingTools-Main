@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Musl-Fts
 VERSION
@@ -7,8 +5,10 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Implementation of fts for musl libc packages
+    Adds file tree traversal routines for programs compiled against the musl C library.
 WEBSITE
     https://github.com/void-linux/musl-fts
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+PROVIDES
+    name: Fts

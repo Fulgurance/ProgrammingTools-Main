@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Setuptools
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Easily download, build, install, upgrade, and uninstall Python packages
+    Builds and packages Python projects from their metadata and distribution settings.
 WEBSITE
     https://pypi.org/project/setuptools/
 OPTIONS

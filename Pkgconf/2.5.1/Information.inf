@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Pkgconf
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Program which helps to configure compiler and linker flags for development frameworks
+    Reports compiler and linker flags for libraries described by pkg-config metadata.
 WEBSITE
     https://github.com/pkgconf/pkgconf
 DEPENDENCIES

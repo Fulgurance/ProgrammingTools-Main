@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Gdb
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    The GNU Project debugger
+    Inspects running programs and core dumps to diagnose errors in compiled applications.
 WEBSITE
     https://sourceware.org/gdb
 DEPENDENCIES

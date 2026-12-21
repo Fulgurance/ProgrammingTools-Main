@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Musl-Utils
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Alpine Linux' getconf, getent and iconv implementations
+    Installs supporting utilities for maintaining a Linux system based on the musl C library.
 WEBSITE
     https://github.com/yaybondi/musl-utils
 DEPENDENCIES

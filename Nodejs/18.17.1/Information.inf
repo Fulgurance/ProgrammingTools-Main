@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Nodejs
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    GNU Diffutils programs to finding differences between files
+    Runs JavaScript outside the browser with asynchronous network and file operations.
 WEBSITE
     https://nodejs.org
 DEPENDENCIES

@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Cbindgen
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    A project for generating C bindings from Rust code
+    Generates C and C++ headers that describe the public interfaces of Rust libraries.
 WEBSITE
     https://github.com/eqrion/cbindgen
 DEPENDENCIES

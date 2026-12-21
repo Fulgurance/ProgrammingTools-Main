@@ -3,7 +3,7 @@ class Target < ISM::Software
     def build
         super
 
-        usingGlibc = component("C-Library").uniqueDependencyIsEnabled("@ProgrammingTools-Main:Glibc")
+        usingGlibc = component("C-Library") == "Glibc"
 
         runCargoCommand(arguments:  "build --release",
                         path:       buildDirectoryPath,

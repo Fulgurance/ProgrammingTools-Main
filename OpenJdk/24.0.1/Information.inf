@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     OpenJdk
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Open-source implementation of the Java Platform
+    Compiles and runs Java applications using the open-source Java development kit.
 WEBSITE
     https://openjdk.org/
 DEPENDENCIES

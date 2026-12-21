@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Bison
 VERSION
@@ -7,13 +5,13 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Parser generator that converts an annotated context-free grammar into a deterministic LR or generalized LR (GLR) parser employing LALR(1) parser tables
+    Generates source code for language parsers from annotated grammar specifications.
 WEBSITE
     https://www.gnu.org/software/bison/
 DEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
     @ProgrammingTools-Main:Gcc>=14.2.0
-    @Components-Main:C-Library>=0.2.0
+    Component:C-Library
     @Utilities-Main:M4>=1.4.19
     @Utilities-Main:Gettext>=0.22.5
     @Utilities-Main:Grep>=3.11.0

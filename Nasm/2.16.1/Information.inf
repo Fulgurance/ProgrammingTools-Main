@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Nasm
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Netwide Assembler for the x86 CPU architecture portable to nearly every modern platform
+    Assembles x86 and x86-64 source code into object files and flat binary images.
 WEBSITE
     https://nasm.us/
 DEPENDENCIES

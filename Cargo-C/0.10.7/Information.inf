@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Cargo-C
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Build and install C-compatible libraries
+    Builds Rust libraries with C-compatible interfaces and installs their development files.
 WEBSITE
     https://github.com/lu-zero/cargo-c
 DEPENDENCIES

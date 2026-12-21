@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Pip
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Package installer for Python
+    Installs and manages Python packages from distribution archives and package indexes.
 WEBSITE
     https://pip.pypa.io/
 OPTIONS

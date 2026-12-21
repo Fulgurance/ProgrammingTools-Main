@@ -70,7 +70,7 @@ class Target < ISM::Software
                 multilibList += ",m32"
             end
 
-            if option("32Bits")
+            if option("x32Bits")
                 multilibList += ",mx32"
             end
         end

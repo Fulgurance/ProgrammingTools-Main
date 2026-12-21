@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Musl
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    An implementation of the standard library for Linux-based systems
+    Implements a lightweight C standard library and dynamic linker for Linux applications.
 WEBSITE
     https://musl.libc.org/
 DEPENDENCIES
@@ -26,4 +24,6 @@ OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
-        @Components-Main:Kernel-Sources>=0.0.0
+        Implementation:Linux-Api-Headers>=0.0.0
+COMPONENTS
+    name: C-Library

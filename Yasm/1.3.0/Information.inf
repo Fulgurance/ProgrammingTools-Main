@@ -1,5 +1,3 @@
-PORT
-    ProgrammingTools-Main
 NAME
     Yasm
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Complete rewrite of the NASM assembler
+    Assembles x86 source files into object code using multiple input and output formats.
 WEBSITE
     https://github.com/yasm/yasm
 DEPENDENCIES
