@@ -3,10 +3,10 @@ class Target < ISM::Software
     def build
         super
 
-        usingGlibc = component("C-Library") == "Glibc"
+        usingGlibc = component(name: "C-Library") == "Glibc"
 
         runCargoCommand(arguments:  "build --release",
-                        path:       buildDirectoryPath,
+                        path:       buildPath,
                         environment:    {   "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
                                             "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1",
                                             "RUSTFLAGS" => (usingGlibc ? "" : "-C target-feature=-crt-static")})
@@ -15,19 +15,19 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
+        createDirectory(path: "#{stagedPath}usr/bin/")
 
-        copyFile(   "#{buildDirectoryPath}/target/release/cargo-capi",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-capi")
+        copyFile(   path: "#{buildPath}/target/release/cargo-capi",
+                    targetPath: "#{stagedPath}usr/bin/cargo-capi")
 
-        copyFile(   "#{buildDirectoryPath}/target/release/cargo-cbuild",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-cbuild")
+        copyFile(   path: "#{buildPath}/target/release/cargo-cbuild",
+                    targetPath: "#{stagedPath}usr/bin/cargo-cbuild")
 
-        copyFile(   "#{buildDirectoryPath}/target/release/cargo-cinstall",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-cinstall")
+        copyFile(   path: "#{buildPath}/target/release/cargo-cinstall",
+                    targetPath: "#{stagedPath}usr/bin/cargo-cinstall")
 
-        copyFile(   "#{buildDirectoryPath}/target/release/cargo-ctest",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cargo-ctest")
+        copyFile(   path: "#{buildPath}/target/release/cargo-ctest",
+                    targetPath: "#{stagedPath}usr/bin/cargo-ctest")
     end
 
 end

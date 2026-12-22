@@ -3,30 +3,30 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr      \
+        runConfigureCommand(arguments:  "--prefix=/usr      \
                                     --disable-static    \
                                     --disable-doc",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeLink(   target: "pkgconf",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/pkg-config",
+        createSymlink(   target: "pkgconf",
+                    path:   "#{stagedPath}/usr/bin/pkg-config",
                     type:   :symbolicLink)
 
-        makeLink(   target: "pkgconf.1",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/man/man1/pkg-config.1",
+        createSymlink(   target: "pkgconf.1",
+                    path:   "#{stagedPath}/usr/share/man/man1/pkg-config.1",
                     type:   :symbolicLink)
     end
 

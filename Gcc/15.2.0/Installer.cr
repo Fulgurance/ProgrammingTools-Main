@@ -3,7 +3,7 @@ class Target < ISM::Software
     def download
         super
 
-        if option("Pass1") || option("Pass3")
+        if option(name: "Pass1") || option(name: "Pass3")
             downloadAddition(software: "@BaseLibraries-Main:Mpfr")
             downloadAddition(software: "@BaseLibraries-Main:Gmp")
             downloadAddition(software: "@BaseLibraries-Main:Mpc")
@@ -14,32 +14,32 @@ class Target < ISM::Software
         @buildDirectory = true
         super
 
-        if option("Pass1") || option("Pass3")
-            mpfrVersion = "#{softwareVersion("@BaseLibraries-Main:Mpfr")}"
-            gmpVersion = "#{softwareVersion("@BaseLibraries-Main:Gmp")}"
-            mpcVersion = "#{softwareVersion("@BaseLibraries-Main:Mpc")}"
+        if option(name: "Pass1") || option(name: "Pass3")
+            mpfrVersion = "#{softwareVersion(fullName: "@BaseLibraries-Main:Mpfr")}"
+            gmpVersion = "#{softwareVersion(fullName: "@BaseLibraries-Main:Gmp")}"
+            mpcVersion = "#{softwareVersion(fullName: "@BaseLibraries-Main:Mpc")}"
 
-            moveFile(   "#{workDirectoryPath}/Mpfr-#{mpfrVersion}",
-                        "#{mainWorkDirectoryPath}/mpfr")
+            moveFile(   path: "#{workPath}/Mpfr-#{mpfrVersion}",
+                        newPath: "#{sourcePath}/mpfr")
 
-            moveFile(   "#{workDirectoryPath}/Gmp-#{gmpVersion}",
-                        "#{mainWorkDirectoryPath}/gmp")
+            moveFile(   path: "#{workPath}/Gmp-#{gmpVersion}",
+                        newPath: "#{sourcePath}/gmp")
 
-            moveFile(   "#{workDirectoryPath}/Mpc-#{mpcVersion}",
-                        "#{mainWorkDirectoryPath}/mpc")
+            moveFile(   path: "#{workPath}/Mpc-#{mpcVersion}",
+                        newPath: "#{sourcePath}/mpc")
         end
 
-        if architecture("x86_64")
-            if option("Pass1") || option("Pass3")
-                if option("32Bits")
-                    fileReplaceLineContaining(  path:       "#{mainWorkDirectoryPath}/gcc/config/i386/t-linux64",
+        if architecture(architecture: "x86_64")
+            if option(name: "Pass1") || option(name: "Pass3")
+                if option(name: "32Bits")
+                    replaceMatchingFileLine(  path:       "#{sourcePath}/gcc/config/i386/t-linux64",
                                                 text:       "MULTILIB_OSDIRNAMES+= m32=",
                                                 newLine:    "MULTILIB_OSDIRNAMES+= m32=../lib32$(call if_multiarch,:i386-linux-gnu)")
                 end
             else
-                if !option("Pass2")
-                    if option("32Bits")
-                        fileReplaceLineContaining(  path:       "#{mainWorkDirectoryPath}/gcc/config/i386/t-linux64",
+                if !option(name: "Pass2")
+                    if option(name: "32Bits")
+                        replaceMatchingFileLine(  path:       "#{sourcePath}/gcc/config/i386/t-linux64",
                                                     text:       "MULTILIB_OSDIRNAMES+= m32=",
                                                     newLine:    "MULTILIB_OSDIRNAMES+= m32=../lib32$(call if_multiarch,:i386-linux-gnu)")
                     end
@@ -47,13 +47,13 @@ class Target < ISM::Software
             end
         end
 
-        if option("Pass3")
-            fileReplaceTextAtLineNumber(path:       "#{mainWorkDirectoryPath}/libgcc/Makefile.in",
+        if option(name: "Pass3")
+            replaceFileTextAtLine(path:       "#{sourcePath}/libgcc/Makefile.in",
                                         text:       "@thread_header@",
                                         newText:    "gthr-posix.h",
                                         lineNumber: 52)
 
-            fileReplaceTextAtLineNumber(path:       "#{mainWorkDirectoryPath}/libstdc++-v3/include/Makefile.in",
+            replaceFileTextAtLine(path:       "#{sourcePath}/libstdc++-v3/include/Makefile.in",
                                         text:       "@thread_header@",
                                         newText:    "gthr-posix.h",
                                         lineNumber: 348)
@@ -63,23 +63,23 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Multilib") && !option("Pass2")
+        if option(name: "Multilib") && !option(name: "Pass2")
             multilibList = "m64"
 
-            if option("32Bits")
+            if option(name: "32Bits")
                 multilibList += ",m32"
             end
 
-            if option("x32Bits")
+            if option(name: "x32Bits")
                 multilibList += ",mx32"
             end
         end
 
         glibcSoftwareName = "@ProgrammingTools-Main:Glibc"
-        glibcVersion = "#{softwareMajorVersion(glibcSoftwareName)}.#{softwareMinorVersion(glibcSoftwareName)}"
+        glibcVersion = "#{softwareMajorVersion(fullName: glibcSoftwareName)}.#{softwareMinorVersion(fullName: glibcSoftwareName)}"
 
-        if option("Pass1")
-            configureSource(arguments:  "--target=#{chrootSystemTarget}                                                                  \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--target=#{chrootSystemTarget}                                                                  \
                                         --prefix=#{toolsPath}                                                                      \
                                         --with-glibc-version=#{glibcVersion}                                                                    \
                                         --with-sysroot=#{rootPath}                                                                 \
@@ -89,7 +89,7 @@ class Target < ISM::Software
                                         --enable-default-ssp                                                                                    \
                                         --disable-nls                                                                                           \
                                         --disable-shared                                                                                        \
-                                        #{option("Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
+                                        #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
                                         --disable-threads                                                                                       \
                                         --disable-libatomic                                                                                     \
                                         --disable-libgomp                                                                                       \
@@ -98,28 +98,28 @@ class Target < ISM::Software
                                         --disable-libvtv                                                                                        \
                                         --disable-libstdcxx                                                                                     \
                                         --enable-languages=c,c++",
-                            path:       buildDirectoryPath)
-        elsif option("Pass2")
-            configureSource(arguments:          "--host=#{chrootSystemTarget}                                \
-                                                --build=$(../config.guess)                                          \
+                            path:       buildPath)
+        elsif option(name: "Pass2")
+            runConfigureCommand(arguments:          "--host=#{chrootSystemTarget}                                \
+                                                --build=#{getLocalToolOutput(name: "ConfigGuess")}                                          \
                                                 --prefix=#{rootPath}/usr                               \
-                                                #{option("Multilib") ? "--enable-multilib" : "--disable-multilib"}  \
+                                                #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}  \
                                                 --disable-nls                                                       \
                                                 --disable-libstdcxx-pch                                             \
                                                 --with-gxx-include-dir=#{toolsPath}#{chrootSystemTarget}/include/c++/#{version}",
-                            path:               buildDirectoryPath,
+                            path:               buildPath,
                             configureDirectory: "libstdc++-v3")
-        elsif option("Pass3")
-            configureSource(arguments:  "--build=$(../config.guess)                                                                             \
+        elsif option(name: "Pass3")
+            runConfigureCommand(arguments:  "--build=#{getLocalToolOutput(name: "ConfigGuess")}                                                                             \
                                         --host=#{chrootSystemTarget}                                                                     \
                                         --target=#{chrootSystemTarget}                                                                   \
-                                        LDFLAGS_FOR_TARGET=-L#{buildDirectoryPath}/#{chrootSystemTarget}/libgcc                          \
+                                        LDFLAGS_FOR_TARGET=-L#{buildPath}/#{chrootSystemTarget}/libgcc                          \
                                         --prefix=/usr                                                                                           \
                                         --with-build-sysroot=#{rootPath}                                                           \
                                         --enable-default-pie                                                                                    \
                                         --enable-default-ssp                                                                                    \
                                         --disable-nls                                                                                           \
-                                        #{option("Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
+                                        #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
                                         --disable-libatomic                                                                                     \
                                         --disable-libgomp                                                                                       \
                                         --disable-libquadmath                                                                                   \
@@ -127,71 +127,71 @@ class Target < ISM::Software
                                         --disable-libssp                                                                                        \
                                         --disable-libvtv                                                                                        \
                                         --enable-languages=c,c++",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr                                                                                          \
+            runConfigureCommand(arguments:  "--prefix=/usr                                                                                          \
                                         LD=ld                                                                                                   \
                                         --enable-languages=c,c++                                                                                \
                                         --enable-default-pie                                                                                    \
                                         --enable-host-pie                                                                                       \
                                         --enable-default-ssp                                                                                    \
-                                        #{option("Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
+                                        #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
                                         --disable-bootstrap                                                                                     \
                                         --disable-fixincludes                                                                                   \
                                         --with-system-zlib",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         end
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        if option("Pass1")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath} install",
-                        path:       buildDirectoryPath)
+        if option(name: "Pass1")
+            runMakeCommand( arguments:  "DESTDIR=#{stagingPath} install",
+                        path:       buildPath)
 
-            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{@information.version}/include/limits.h",
-                                    fromPath:   mainWorkDirectoryPath + "/gcc/limitx.h")
+            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{version}/include/limits.h",
+                                    fromPath:   sourcePath + "/gcc/limitx.h")
 
-            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{@information.version}/include/limits.h",
-                                    fromPath:   mainWorkDirectoryPath + "/gcc/glimits.h")
+            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{version}/include/limits.h",
+                                    fromPath:   sourcePath + "/gcc/glimits.h")
 
-            fileAppendDataFromFile( path:       "#{builtSoftwareDirectoryPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{@information.version}/include/limits.h",
-                                    fromPath:   mainWorkDirectoryPath + "/gcc/limity.h")
-        elsif option("Pass2")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath} install",
-                        path:       buildDirectoryPath)
+            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{version}/include/limits.h",
+                                    fromPath:   sourcePath + "/gcc/limity.h")
+        elsif option(name: "Pass2")
+            runMakeCommand( arguments:  "DESTDIR=#{stagingPath} install",
+                        path:       buildPath)
         else
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                        path:       buildDirectoryPath)
+            runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                        path:       buildPath)
         end
 
         if !passEnabled
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/gdb/auto-load/usr/lib")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/bfd-plugins")
+            createDirectory(path: "#{stagedPath}usr/share/gdb/auto-load/usr/lib")
+            createDirectory(path: "#{stagedPath}usr/lib/bfd-plugins")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib64/*gdb.py",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/gdb/auto-load/usr/lib")
+            moveFile(   path: "#{stagedPath}usr/lib64/*gdb.py",
+                        newPath: "#{stagedPath}usr/share/gdb/auto-load/usr/lib")
 
 
-            makeLink(   target: "/usr/bin/cpp",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/cpp",
+            createSymlink(   target: "/usr/bin/cpp",
+                        path:   "#{stagedPath}usr/lib/cpp",
                         type:   :symbolicLink)
 
-            makeLink(   target: "/usr/libexec/gcc/#{systemTarget}/#{version}/liblto_plugin.so",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/bfd-plugins/liblto_plugin.so",
+            createSymlink(   target: "/usr/libexec/gcc/#{systemTarget}/#{version}/liblto_plugin.so",
+                        path:   "#{stagedPath}usr/lib/bfd-plugins/liblto_plugin.so",
                         type:   :symbolicLinkByOverwrite)
         end
 
-        if option("Pass3")
-            makeLink(   target: "gcc",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cc",
+        if option(name: "Pass3")
+            createSymlink(   target: "gcc",
+                        path:   "#{stagedPath}usr/bin/cc",
                         type:   :symbolicLink)
         end
     end

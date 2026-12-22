@@ -33,3 +33,11 @@ PROVIDES
     name: Obstack
 LOCALEGENERATOR
     localedef
+ALLOWEDLOCALTOOLS
+    name: ConfigGuess
+    type: Script
+    location: Source
+    path: scripts/config.guess
+    checksum: 81d14f597e7611b89d5b1128e2c0bb4274350dab147e68e82b9b3b9f427236886d7484eb08c07e8800662c596c451d8178a4e11b453feb56a9ef3d7e9cb89675
+    passes: Pass1
+    phases: Configure

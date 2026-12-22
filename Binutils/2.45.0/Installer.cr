@@ -4,8 +4,8 @@ class Target < ISM::Software
         @buildDirectory = true
         super
 
-        if option("Pass2")
-            fileReplaceTextAtLineNumber(path:       "#{mainWorkDirectoryPath}/ltmain.sh",
+        if option(name: "Pass2")
+            replaceFileTextAtLine(path:       "#{sourcePath}/ltmain.sh",
                                         text:       "$add_dir",
                                         newText:    "",
                                         lineNumber: 6009)
@@ -15,12 +15,12 @@ class Target < ISM::Software
     def configure
         super
 
-        usingGlibc = component("C-Library") == "Glibc"
+        usingGlibc = component(name: "C-Library") == "Glibc"
 
         gprofng = (usingGlibc ? "yes" : "no")
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=#{toolsPath}     \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=#{toolsPath}     \
                                         --with-sysroot=#{rootPath} \
                                         --target=#{chrootSystemTarget}   \
                                         --disable-nls                           \
@@ -28,11 +28,11 @@ class Target < ISM::Software
                                         --disable-werror                        \
                                         --enable-new-dtags                      \
                                         --enable-default-hash-style=gnu         \
-                                        #{option("Multilib") ? "--enable-multilib" : "--disable-multilib"}",
-                            path:       buildDirectoryPath)
-        elsif option("Pass2")
-            configureSource(arguments:  "--prefix=/usr                                                  \
-                                        --build=$(../config.guess)                                      \
+                                        #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
+                            path:       buildPath)
+        elsif option(name: "Pass2")
+            runConfigureCommand(arguments:  "--prefix=/usr                                                  \
+                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
                                         --host=#{chrootSystemTarget}                             \
                                         --disable-nls                                                   \
                                         --enable-shared                                                 \
@@ -41,10 +41,10 @@ class Target < ISM::Software
                                         --enable-64-bit-bfd                                             \
                                         --enable-new-dtags                                              \
                                         --enable-default-hash-style=gnu                                 \
-                                        #{option("Multilib") ? "--enable-multilib" : "--disable-multilib"}",
-                            path:       buildDirectoryPath)
+                                        #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr                          \
+            runConfigureCommand(arguments:  "--prefix=/usr                          \
                                         --sysconfdir=/etc                       \
                                         --enable-gold                           \
                                         --enable-ld=default                     \
@@ -56,63 +56,63 @@ class Target < ISM::Software
                                         --with-system-zlib                      \
                                         --enable-new-dtags                      \
                                         --enable-default-hash-style=gnu         \
-                                        #{option("Multilib") ? "--enable-multilib" : "--disable-multilib"}",
-                            path:       buildDirectoryPath)
+                                        #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
+                            path:       buildPath)
         end
     end
 
     def build
         super
 
-        if option("Pass1") || option("Pass2")
-            makeSource(path: buildDirectoryPath)
+        if option(name: "Pass1") || option(name: "Pass2")
+            runMakeCommand(path: buildPath)
         else
-            makeSource( arguments:  "tooldir=/usr",
-                        path:       buildDirectoryPath)
+            runMakeCommand( arguments:  "tooldir=/usr",
+                        path:       buildPath)
         end
     end
 
     def prepareInstallation
         super
 
-        if option("Pass1")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath} install",
-                        path:       buildDirectoryPath)
-        elsif option("Pass2")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                        path:       buildDirectoryPath)
+        if option(name: "Pass1")
+            runMakeCommand( arguments:  "DESTDIR=#{stagingPath} install",
+                        path:       buildPath)
+        elsif option(name: "Pass2")
+            runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                        path:       buildPath)
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libbfd.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf-nobfd.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libopcodes.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libsframe.a")
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libbfd.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf-nobfd.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libopcodes.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libsframe.la")
         else
-            makeSource( arguments:  "tooldir=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                        path:       buildDirectoryPath)
+            runMakeCommand( arguments:  "tooldir=/usr DESTDIR=#{stagedPath} install",
+                        path:       buildPath)
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libbfd.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf-nobfd.a")
 
-            if component("C-Library") == "Glibc"
-                deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libgprofng.a")
+            if component(name: "C-Library") == "Glibc"
+                deleteFile(path: "#{stagedPath}/usr/lib/libgprofng.a")
             end
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.a")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libopcodes.a")
+            deleteFile(path: "#{stagedPath}/usr/lib/libsframe.a")
 
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libbfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libctf-nobfd.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libopcodes.la")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libsframe.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libbfd.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libctf-nobfd.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libopcodes.la")
+            deleteFile(path: "#{stagedPath}/usr/lib/libsframe.la")
         end
     end
 

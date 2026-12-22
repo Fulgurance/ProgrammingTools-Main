@@ -4,16 +4,16 @@ class Target < ISM::Software
         super
 
         runCargoCommand(arguments:  "build --release",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
+        createDirectory(path: "#{stagedPath}usr/bin/")
 
-        copyFile(   "#{buildDirectoryPath}/target/release/cbindgen",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/cbindgen")
+        copyFile(   path: "#{buildPath}/target/release/cbindgen",
+                    targetPath: "#{stagedPath}usr/bin/cbindgen")
     end
 
 end

@@ -3,8 +3,8 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        @information.options.each do |option|
-            if option.active && option.name.starts_with?("Python-")
+        activeOptionNames.each do |optionName|
+            if optionName.starts_with?("Python-")
                 runPythonCommand( arguments:    "-P -S -m pip \
                                                  --isolated \
                                                  --disable-pip-version-check \
@@ -15,13 +15,13 @@ class Target < ISM::Software
                                                  --no-cache-dir \
                                                  --no-compile \
                                                  --no-warn-script-location \
-                                                 --root #{builtSoftwareDirectoryPath}#{rootPath} \
+                                                 --root #{stagedPath} \
                                                  pip-24.2-py3-none-any.whl",
-                                  path:         mainWorkDirectoryPath,
-                                  environment:  {"PYTHONPATH" => "#{mainWorkDirectoryPath}/pip-24.2-py3-none-any.whl",
+                                  path:         sourcePath,
+                                  environment:  {"PYTHONPATH" => "#{sourcePath}/pip-24.2-py3-none-any.whl",
                                                  "ENSUREPIP_OPTIONS" => "altinstall",
                                                  "PIP_CONFIG_FILE" => "/dev/null"},
-                                  version:      option.name.lchop("Python-"))
+                                  version:      optionName.lchop("Python-"))
             end
         end
     end

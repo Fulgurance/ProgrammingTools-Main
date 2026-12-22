@@ -4,27 +4,27 @@ class Target < ISM::Software
         super
 
         runAutoreconfCommand(   arguments: "-fiv",
-                                path: buildDirectoryPath)
+                                path: buildPath)
     end
     
     def configure
         super
-        configureSource(arguments:  "--prefix=/usr                  \
+        runConfigureCommand(arguments:  "--prefix=/usr                  \
                                     --with-gitconfig=/etc/gitconfig \
                                     --with-editor=nano              \
-                                    --with-python=\"${PYTHON}\"",
-                        path:       buildDirectoryPath)
+                                    --with-python=\"#{get(variable: "PYTHON")}\"",
+                        path:       buildPath)
     end
 
     def build
         super
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
-        makeSource( arguments:  "perllibdir=/usr/lib/perl5/5.40/site_perl DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "perllibdir=/usr/lib/perl5/5.40/site_perl DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

@@ -4,8 +4,8 @@ class Target < ISM::Software
         @buildDirectory = true
         super
 
-        if option("Pass1")
-            makeLink(   target: "ld-linux-x86-64.so.2",
+        if option(name: "Pass1")
+            createSymlink(   target: "ld-linux-x86-64.so.2",
                         path:   "#{rootPath}/lib64/ld-lsb-x86-64.so.3",
                         type:   :symbolicLinkByOverwrite)
         end
@@ -14,63 +14,63 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=/usr                                                          \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=/usr                                                          \
                                         --host=#{chrootSystemTarget}                                     \
-                                        --build=$(../scripts/config.guess)                                      \
+                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
                                         --enable-kernel=5.4                                                     \
                                         --disable-nscd                                                          \
                                         --with-headers=#{rootPath}/usr/include                     \
-                                        #{option("32Bits") || option("x32Bits") ? "--enable-multi-arch" : ""}   \
+                                        #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
                                         libc_cv_slibdir=/usr/lib",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr                                                          \
+            runConfigureCommand(arguments:  "--prefix=/usr                                                          \
                                         --disable-werror                                                        \
                                         --enable-kernel=5.4                                                     \
                                         --disable-nscd                                                          \
                                         --enable-stack-protector=strong                                         \
                                         --with-headers=/usr/include                                             \
-                                        #{option("32Bits") || option("x32Bits") ? "--enable-multi-arch" : ""}   \
+                                        #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
                                         libc_cv_slibdir=/usr/lib",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         end
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        if option("Pass1")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}")
+        if option(name: "Pass1")
+            createDirectory(path: "#{stagedPath}")
         else
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}var/cache/nscd")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/locale")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/ld.so.conf.d")
+            createDirectory(path: "#{stagedPath}etc")
+            createDirectory(path: "#{stagedPath}var/cache/nscd")
+            createDirectory(path: "#{stagedPath}usr/lib/locale")
+            createDirectory(path: "#{stagedPath}etc/ld.so.conf.d")
 
-            generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/ld.so.conf")
+            createFile(path: "#{stagedPath}etc/ld.so.conf")
 
-            fileReplaceText(path:       "#{mainWorkDirectoryPath}/Makefile",
+            replaceFileText(path:       "#{sourcePath}/Makefile",
                             text:       "$(PERL)",
                             newText:    "echo not running")
         end
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/ldd",
+        replaceFileText(path:       "#{stagedPath}/usr/bin/ldd",
                         text:       "RTLDLIST=\"/usr/lib/ld-linux.so.2 /usr/lib64/ld-linux-x86-64.so.2 /usr/libx32/ld-linux-x32.so.2\"",
                         newText:    "RTLDLIST=\"/lib/ld-linux.so.2 /lib64/ld-linux-x86-64.so.2 /libx32/ld-linux-x32.so.2\"")
 
-        if !option("Pass1")
-            copyFile(   "#{mainWorkDirectoryPath}/nscd/nscd.conf",
-                        "#{builtSoftwareDirectoryPath}/#{rootPath}/etc/nscd.conf")
+        if !option(name: "Pass1")
+            copyFile(   path: "#{sourcePath}/nscd/nscd.conf",
+                        targetPath: "#{stagedPath}/etc/nscd.conf")
 
             nsswitchData = <<-CODE
             passwd: files
@@ -85,20 +85,14 @@ class Target < ISM::Software
             ethers: files
             rpc: files
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}/#{rootPath}etc/nsswitch.conf",nsswitchData)
+            writeFile(path: "#{stagedPath}etc/nsswitch.conf",data: nsswitchData)
 
             ldsoData = <<-CODE
             include /etc/ld.so.conf.d/*.conf
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}/#{rootPath}etc/ld.so.conf",ldsoData)
+            writeFile(path: "#{stagedPath}etc/ld.so.conf",data: ldsoData)
         end
     end
 
-    def deploy
-        super
-        if !passEnabled
-            runLocaledefCommand("-i C -f UTF-8 C.UTF-8")
-        end
-    end
 
 end

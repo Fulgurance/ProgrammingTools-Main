@@ -3,29 +3,29 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr      \
+        runConfigureCommand(arguments:  "--prefix=/usr      \
                                     --enable-cplusplus  \
                                     --disable-static    \
                                     --disable-doc",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man3")
+        createDirectory(path: "#{stagedPath}usr/share/man/man3")
 
-        moveFile(   "#{buildDirectoryPath}doc/gc.man",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man3/gc_malloc.3")
+        moveFile(   path: "#{buildPath}doc/gc.man",
+                    newPath: "#{stagedPath}usr/share/man/man3/gc_malloc.3")
     end
 
 end

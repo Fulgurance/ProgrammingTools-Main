@@ -23,3 +23,11 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @ProgrammingTools-Main:Make>=0.0.0(Pass1)
+ALLOWEDLOCALTOOLS
+    name: ConfigGuess
+    type: Script
+    location: Source
+    path: build-aux/config.guess
+    checksum: d507f196ea0caaef2892e09fbc185212dc45296c45adb0dbf735a8e1e1cc9d12a9ab9ef086c723158c80712b165218f4c13c7e8240513ff5097670fb4bdf528b
+    passes: Pass1
+    phases: Configure

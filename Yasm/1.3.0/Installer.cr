@@ -3,7 +3,7 @@ class Target < ISM::Software
     def prepare
         super
 
-        fileReplaceTextAtLineNumber(path:       "#{buildDirectoryPath}Makefile.in",
+        replaceFileTextAtLine(path:       "#{buildPath}Makefile.in",
                                     text:       "yasm$(EXEEXT) ytasm$(EXEEXT) vsyasm$(EXEEXT)",
                                     newText:    "yasm$(EXEEXT)",
                                     lineNumber: 101)
@@ -12,21 +12,21 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr",
-                        path:       buildDirectoryPath)
+        runConfigureCommand(arguments:  "--prefix=/usr",
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

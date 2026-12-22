@@ -3,30 +3,30 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                                  \
-                                    #{option("C-Ares") ? "--shared-cares" : ""}     \
-                                    #{option("Libuv") ? "--shared-libuv" : ""}      \
+        runConfigureCommand(arguments:  "--prefix=/usr                                  \
+                                    #{option(name: "C-Ares") ? "--shared-cares" : ""}     \
+                                    #{option(name: "Libuv") ? "--shared-libuv" : ""}      \
                                     --shared-openssl                                \
-                                    #{option("Nghttp2") ? "--shared-nghttp2" : ""}  \
+                                    #{option(name: "Nghttp2") ? "--shared-nghttp2" : ""}  \
                                     --shared-zlib                                   \
                                     --with-intl=system-icu",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeLink(   target: "node",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/doc/#{versionName}",
+        createSymlink(   target: "node",
+                    path:   "#{stagedPath}usr/share/doc/#{versionName}",
                     type:   :symbolicLinkByOverwrite)
     end
 

@@ -4,26 +4,26 @@ class Target < ISM::Software
         super
 
         runPythonCommand(   arguments:  "configure.py --bootstrap --verbose",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/bin/")
+        createDirectory(path: "#{stagedPath}/usr/bin/")
 
-        copyFile(   "#{buildDirectoryPath}/ninja",
-                    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/bin/")
+        copyFile(   path: "#{buildPath}/ninja",
+                    targetPath: "#{stagedPath}/usr/bin/")
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/share/bash-completion/completions/ninja")
+        createDirectory(path: "#{stagedPath}/usr/share/bash-completion/completions/ninja")
 
-        copyFile(   "#{buildDirectoryPath}/misc/bash-completion",
-                    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/share/bash-completion/completions/ninja")
+        copyFile(   path: "#{buildPath}/misc/bash-completion",
+                    targetPath: "#{stagedPath}/usr/share/bash-completion/completions/ninja")
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/share/zsh/site-functions/_ninja")
+        createDirectory(path: "#{stagedPath}/usr/share/zsh/site-functions/_ninja")
 
-        copyFile(   "#{buildDirectoryPath}/misc/zsh-completion",
-                    "#{builtSoftwareDirectoryPath}/#{rootPath}/usr/share/zsh/site-functions/_ninja")
+        copyFile(   path: "#{buildPath}/misc/zsh-completion",
+                    targetPath: "#{stagedPath}/usr/share/zsh/site-functions/_ninja")
     end
 
 end

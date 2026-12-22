@@ -12,3 +12,9 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 PROVIDES
     name: Obstack
+ALLOWEDLOCALTOOLS
+    name: Bootstrap
+    type: Script
+    location: Source
+    path: bootstrap.sh
+    phases: Configure

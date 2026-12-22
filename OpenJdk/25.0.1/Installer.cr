@@ -3,7 +3,7 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                                  \
+        runConfigureCommand(arguments:  "--prefix=/usr                                  \
                                     --with-stdc++lib=dynamic                        \
                                     --with-boot-jdk=../OpenJdk-Binaries-#{version}  \
                                     --disable-ccache                                \
@@ -18,29 +18,29 @@ class Target < ISM::Software
                                     --with-zlib=system                              \
                                     --enable-unlimited-crypto                       \
                                     --with-harfbuzz=system",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource( arguments: "images",
-                    path: buildDirectoryPath)
+        runMakeCommand( arguments: "images",
+                    path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/opt")
+        createDirectory(path: "#{stagedPath}/opt")
 
-        moveFile(   "#{buildDirectoryPath}/build/*/images/jdk",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}/opt/jdk-#{version}")
+        moveFile(   path: "#{buildPath}/build/*/images/jdk",
+                    newPath: "#{stagedPath}/opt/jdk-#{version}")
 
-        if File.exists?("#{rootPath}etc/profile.d/jdk.sh")
-            copyFile(   "/etc/profile.d/jdk.sh",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/jdk.sh")
+        if pathExists?(path: "/etc/profile.d/jdk.sh", type: :target)
+            copyFile(   path: "/etc/profile.d/jdk.sh",
+                        targetPath: "#{stagedPath}etc/profile.d/jdk.sh")
         else
-            generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/jdk.sh")
+            createFile(path: "#{stagedPath}etc/profile.d/jdk.sh")
         end
 
         jdkData = <<-CODE
@@ -63,15 +63,15 @@ class Target < ISM::Software
         export _JAVA_OPTIONS
         unset AUTO_CLASSPATH_DIR dir jar _JAVA_OPTIONS
         CODE
-        fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/jdk.sh",jdkData)
+        addMissingFileContent(path: "#{stagedPath}etc/profile.d/jdk.sh",data: jdkData)
 
-        makeLink(   target: "/etc/pki/tls/java/cacerts",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/opt/jdk/lib/security/cacerts",
+        createSymlink(   target: "/etc/pki/tls/java/cacerts",
+                    path:   "#{stagedPath}/opt/jdk/lib/security/cacerts",
                     type:   :symbolicLink)
 
         if isGreatestVersion
-            makeLink(   target: "jdk-#{version}",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}/opt/jdk",
+            createSymlink(   target: "jdk-#{version}",
+                        path:   "#{stagedPath}/opt/jdk",
                         type:   :symbolicLink)
         end
     end

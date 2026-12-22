@@ -9,27 +9,27 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --with-system-readline  \
-                                    --with-python=\"${PYTHON}\"",
-                        path:       buildDirectoryPath,
-                        environment: {"LDFLAGS" => "#{ENV["LDFLAGS"]?} -Wl,-rpath,${PYTHON%/bin/*}/lib"})
+                                    --with-python=\"#{get(variable: "PYTHON")}\"",
+                        path:       buildPath,
+                        environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,#{pathDirectory(path: pathDirectory(path: get(variable: "PYTHON")))}/lib"})
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} -C gdb install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} -C gdb install",
+                    path:       buildPath)
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} -C gdbserver install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} -C gdbserver install",
+                    path:       buildPath)
     end
 
 end

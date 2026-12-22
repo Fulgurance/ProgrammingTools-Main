@@ -2,22 +2,22 @@ class Target < ISM::Software
     
     def configure
         super
-        configureSource(arguments:  "--prefix=/usr  \
+        runConfigureCommand(arguments:  "--prefix=/usr  \
                                     --disable-static",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "docdir=/usr/share/doc/check-0.15.2 DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "docdir=/usr/share/doc/check-0.15.2 DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

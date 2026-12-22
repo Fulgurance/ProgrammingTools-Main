@@ -4,8 +4,8 @@ class Target < ISM::Software
         @buildDirectory = true
         super
 
-        if option("Pass1")
-            makeLink(   target: "ld-musl-x86_64.so.1",
+        if option(name: "Pass1")
+            createSymlink(   target: "ld-musl-x86_64.so.1",
                         path:   "#{rootPath}/lib64/ld-lsb-x86-64.so.3",
                         type:   :symbolicLinkByOverwrite)
         end
@@ -14,39 +14,39 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=/usr                      \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=/usr                      \
                                         --host=#{chrootSystemTarget} \
                                         --disable-warnings                  \
                                         --enable-shared                     \
                                         --enable-static",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr                      \
+            runConfigureCommand(arguments:  "--prefix=/usr                      \
                                         --disable-warnings                  \
                                         --enable-shared                     \
                                         --enable-static",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         end
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc")
+        createDirectory(path: "#{stagedPath}/usr/bin")
+        createDirectory(path: "#{stagedPath}/etc")
 
-        makeLink(   target: "/lib64/ld-musl-x86_64.so.1",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/ldd",
+        createSymlink(   target: "/lib64/ld-musl-x86_64.so.1",
+                    path:   "#{stagedPath}/usr/bin/ldd",
                     type:   :symbolicLinkByOverwrite)
 
         ldData = <<-CODE
@@ -55,7 +55,7 @@ class Target < ISM::Software
         /usr/lib
         /usr/lib64
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}/#{rootPath}/etc/ld-musl-x86_64.path",ldData)
+        writeFile(path: "#{stagedPath}/etc/ld-musl-x86_64.path",data: ldData)
     end
 
 end

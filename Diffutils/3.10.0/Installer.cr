@@ -3,28 +3,28 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=/usr                      \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=/usr                      \
                                         --host=#{chrootSystemTarget} \
-                                        --build=$(./build-aux/config.guess)",
-                            path:       buildDirectoryPath)
+                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}",
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr",
-                            path:       buildDirectoryPath)
+            runConfigureCommand(arguments:  "--prefix=/usr",
+                            path:       buildPath)
         end
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end
