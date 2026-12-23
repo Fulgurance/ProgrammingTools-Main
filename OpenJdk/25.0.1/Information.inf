@@ -19,3 +19,14 @@ PROVIDEDENVIRONMENT
     name: JAVA_HOME
     value: /opt/jdk-${version}
     operation: set
+    scope: dependency
+
+    name: JAVA_HOME
+    value: /opt/jdk-${version}
+    operation: set
+    scope: system
+
+    name: PATH
+    value: /opt/jdk-${version}/bin
+    operation: append
+    scope: system

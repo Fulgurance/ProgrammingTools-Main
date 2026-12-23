@@ -16,7 +16,7 @@ OPTIONS
     description: Enable six support
     active: true
     dependencies:
-        @BaseLibraries-Main:Six>=1.16.0
+        @PythonLibraries-Main:Six>=1.16.0
 
     name: Valgrind
     description: Enable valgrind support
