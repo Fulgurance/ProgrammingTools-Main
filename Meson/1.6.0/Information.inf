@@ -29,3 +29,7 @@ OPTIONGROUPS
     options:
         Python-3.12
         Python-3.13
+PROVIDEDENVIRONMENT
+    name: MESON
+    value: /usr/bin/meson
+    operation: set
