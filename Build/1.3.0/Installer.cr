@@ -1,2 +1,2 @@
-class Target < ISM::PythonPackageSoftware
+class Target < ISM::LanguagePackage::Python
 end
