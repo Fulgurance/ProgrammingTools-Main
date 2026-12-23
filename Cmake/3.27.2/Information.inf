@@ -27,3 +27,13 @@ PROVIDEDENVIRONMENT
     name: CMAKE
     value: /usr/bin/cmake
     operation: set
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --system-libs --mandir=/share/man --no-system-jsoncpp --no-system-cppdap --no-system-librhash {{--qt-gui|}} --docdir=/share/doc/${versionName}
+    phases: Configure

@@ -11,3 +11,13 @@ WEBSITE
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
     @Utilities-Main:Expect>=5.45.4
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

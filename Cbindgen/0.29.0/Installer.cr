@@ -3,7 +3,7 @@ class Target < ISM::Software
     def build
         super
 
-        runCargoCommand(arguments:  "build --release",
+        runCargoCommand(arguments:  "build --release --frozen",
                         path:       buildPath)
     end
     

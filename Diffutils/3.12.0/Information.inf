@@ -23,10 +23,22 @@ OPTIONS
     dependencies:
         @Utilities-Main:Coreutils>=9.3.0(Pass1)
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: ConfigGuess
     type: Script
     location: Source
     path: build-aux/config.guess
     checksum: 665f24c57d8e390e2a68ca5bd781389f83b646b2aaa8032b409c1257b7501f4c104d5c4721497e0053b00222a5f723e6b2ddd2b796474fcbb33a777a3943e506
     passes: Pass1
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr gl_cv_func_strcasecmp_works=y --host=${chrootSystemTarget} --build=${triplet}
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr
     phases: Configure

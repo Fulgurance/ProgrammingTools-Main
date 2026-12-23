@@ -79,67 +79,70 @@ class Target < ISM::Software
         glibcVersion = "#{softwareMajorVersion(fullName: glibcSoftwareName)}.#{softwareMinorVersion(fullName: glibcSoftwareName)}"
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--target=#{chrootSystemTarget}                                                                  \
-                                        --prefix=#{toolsPath}                                                                      \
-                                        --with-glibc-version=#{glibcVersion}                                                                    \
-                                        --with-sysroot=#{rootPath}                                                                 \
-                                        --with-newlib                                                                                           \
-                                        --without-headers                                                                                       \
-                                        --enable-default-pie                                                                                    \
-                                        --enable-default-ssp                                                                                    \
-                                        --disable-nls                                                                                           \
-                                        --disable-shared                                                                                        \
-                                        #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
-                                        --disable-threads                                                                                       \
-                                        --disable-libatomic                                                                                     \
-                                        --disable-libgomp                                                                                       \
-                                        --disable-libquadmath                                                                                   \
-                                        --disable-libssp                                                                                        \
-                                        --disable-libvtv                                                                                        \
-                                        --disable-libstdcxx                                                                                     \
-                                        --enable-languages=c,c++",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--target=#{chrootSystemTarget}                                                                  \
+                                     --prefix=#{toolsPath}                                                                      \
+                                     --with-glibc-version=#{glibcVersion}                                                                    \
+                                     --with-sysroot=#{rootPath}                                                                 \
+                                     --with-newlib                                                                                           \
+                                     --without-headers                                                                                       \
+                                     --enable-default-pie                                                                                    \
+                                     --enable-default-ssp                                                                                    \
+                                     --disable-nls                                                                                           \
+                                     --disable-shared                                                                                        \
+                                     #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
+                                     --disable-threads                                                                                       \
+                                     --disable-libatomic                                                                                     \
+                                     --disable-libgomp                                                                                       \
+                                     --disable-libquadmath                                                                                   \
+                                     --disable-libssp                                                                                        \
+                                     --disable-libvtv                                                                                        \
+                                     --disable-libstdcxx                                                                                     \
+                                     --enable-languages=c,c++",
+                         path: buildPath)
         elsif option(name: "Pass2")
-            runConfigureCommand(arguments:          "--host=#{chrootSystemTarget}                                \
-                                                --build=#{getLocalToolOutput(name: "ConfigGuess")}                                          \
-                                                --prefix=#{rootPath}/usr                               \
-                                                #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}  \
-                                                --disable-nls                                                       \
-                                                --disable-libstdcxx-pch                                             \
-                                                --with-gxx-include-dir=#{toolsPath}#{chrootSystemTarget}/include/c++/#{version}",
-                            path:               buildPath,
-                            configureDirectory: "libstdc++-v3")
+            runLocalTool(name: "Libstdcxx",
+                         arguments: "--host=#{chrootSystemTarget}                                \
+                                     --build=#{getLocalToolOutput(name: "ConfigGuess")}                                          \
+                                     --prefix=#{rootPath}/usr                               \
+                                     #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}  \
+                                     --disable-nls                                                       \
+                                     --disable-libstdcxx-pch                                             \
+                                     --with-gxx-include-dir=#{toolsPath}#{chrootSystemTarget}/include/c++/#{version}",
+                         path: buildPath)
         elsif option(name: "Pass3")
-            runConfigureCommand(arguments:  "--build=#{getLocalToolOutput(name: "ConfigGuess")}                                                                             \
-                                        --host=#{chrootSystemTarget}                                                                     \
-                                        --target=#{chrootSystemTarget}                                                                   \
-                                        LDFLAGS_FOR_TARGET=-L#{buildPath}/#{chrootSystemTarget}/libgcc                          \
-                                        --prefix=/usr                                                                                           \
-                                        --with-build-sysroot=#{rootPath}                                                           \
-                                        --enable-default-pie                                                                                    \
-                                        --enable-default-ssp                                                                                    \
-                                        --disable-nls                                                                                           \
-                                        #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
-                                        --disable-libatomic                                                                                     \
-                                        --disable-libgomp                                                                                       \
-                                        --disable-libquadmath                                                                                   \
-                                        --disable-libsanitizer                                                                                  \
-                                        --disable-libssp                                                                                        \
-                                        --disable-libvtv                                                                                        \
-                                        --enable-languages=c,c++",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--build=#{getLocalToolOutput(name: "ConfigGuess")}                                                                             \
+                                     --host=#{chrootSystemTarget}                                                                     \
+                                     --target=#{chrootSystemTarget}                                                                   \
+                                     LDFLAGS_FOR_TARGET=-L#{buildPath}/#{chrootSystemTarget}/libgcc                          \
+                                     --prefix=/usr                                                                                           \
+                                     --with-build-sysroot=#{rootPath}                                                           \
+                                     --enable-default-pie                                                                                    \
+                                     --enable-default-ssp                                                                                    \
+                                     --disable-nls                                                                                           \
+                                     #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
+                                     --disable-libatomic                                                                                     \
+                                     --disable-libgomp                                                                                       \
+                                     --disable-libquadmath                                                                                   \
+                                     --disable-libsanitizer                                                                                  \
+                                     --disable-libssp                                                                                        \
+                                     --disable-libvtv                                                                                        \
+                                     --enable-languages=c,c++",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr                                                                                          \
-                                        LD=ld                                                                                                   \
-                                        --enable-languages=c,c++                                                                                \
-                                        --enable-default-pie                                                                                    \
-                                        --enable-host-pie                                                                                       \
-                                        --enable-default-ssp                                                                                    \
-                                        #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
-                                        --disable-bootstrap                                                                                     \
-                                        --disable-fixincludes                                                                                   \
-                                        --with-system-zlib",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                                                                                          \
+                                     LD=ld                                                                                                   \
+                                     --enable-languages=c,c++                                                                                \
+                                     --enable-default-pie                                                                                    \
+                                     --enable-host-pie                                                                                       \
+                                     --enable-default-ssp                                                                                    \
+                                     #{option(name: "Multilib") ? "--enable-multilib --with-multilib-list=#{multilibList}" : "--disable-multilib"} \
+                                     --disable-bootstrap                                                                                     \
+                                     --disable-fixincludes                                                                                   \
+                                     --with-system-zlib",
+                         path: buildPath)
         end
     end
     

@@ -5,7 +5,7 @@ class Target < ISM::Software
 
         usingGlibc = component(name: "C-Library") == "Glibc"
 
-        runCargoCommand(arguments:  "build --release",
+        runCargoCommand(arguments:  "build --release --frozen",
                         path:       buildPath,
                         environment:    {   "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
                                             "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1",

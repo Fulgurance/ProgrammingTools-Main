@@ -34,3 +34,13 @@ PROVIDEDENVIRONMENT
     name: NODE
     value: /usr/bin/node
     operation: set
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr {{--shared-cares|}} {{--shared-libuv|}} --shared-openssl {{--shared-nghttp2|}} --shared-zlib --with-intl=system-icu
+    phases: Configure

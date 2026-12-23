@@ -15,25 +15,27 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=/usr                                                          \
-                                        --host=#{chrootSystemTarget}                                     \
-                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
-                                        --enable-kernel=5.4                                                     \
-                                        --disable-nscd                                                          \
-                                        --with-headers=#{rootPath}/usr/include                     \
-                                        #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                                                          \
+                                     --host=#{chrootSystemTarget}                                     \
+                                     --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
+                                     --enable-kernel=5.4                                                     \
+                                     --disable-nscd                                                          \
+                                     --with-headers=#{rootPath}/usr/include                     \
+                                     #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
                                         libc_cv_slibdir=/usr/lib",
-                            path:       buildPath)
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr                                                          \
-                                        --disable-werror                                                        \
-                                        --enable-kernel=5.4                                                     \
-                                        --disable-nscd                                                          \
-                                        --enable-stack-protector=strong                                         \
-                                        --with-headers=/usr/include                                             \
-                                        #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                                                          \
+                                     --disable-werror                                                        \
+                                     --enable-kernel=5.4                                                     \
+                                     --disable-nscd                                                          \
+                                     --enable-stack-protector=strong                                         \
+                                     --with-headers=/usr/include                                             \
+                                     #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
                                         libc_cv_slibdir=/usr/lib",
-                            path:       buildPath)
+                         path: buildPath)
         end
     end
 

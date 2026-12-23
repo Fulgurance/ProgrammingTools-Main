@@ -3,10 +3,11 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr      \
-                                    --disable-static    \
-                                    --disable-doc",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr      \
+                                 --disable-static    \
+                                 --disable-doc",
+                     path: buildPath)
     end
 
     def build

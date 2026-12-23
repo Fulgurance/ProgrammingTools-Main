@@ -4,14 +4,16 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=/usr                              \
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                              \
                                         gl_cv_func_strcasecmp_works=y               \
-                                        --host=#{chrootSystemTarget}   \
-                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}",
-                            path:       buildPath)
+                                     --host=#{chrootSystemTarget}   \
+                                     --build=#{getLocalToolOutput(name: "ConfigGuess")}",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr",
+                         path: buildPath)
         end
     end
     

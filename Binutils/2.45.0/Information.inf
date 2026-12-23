@@ -29,10 +29,25 @@ OPTIONS
     dependencies:
         @Archivers-Main:Xz>=5.4.4(Pass1)
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: ConfigGuess
     type: Script
     location: Source
     path: config.guess
     checksum: 665f24c57d8e390e2a68ca5bd781389f83b646b2aaa8032b409c1257b7501f4c104d5c4721497e0053b00222a5f723e6b2ddd2b796474fcbb33a777a3943e506
     passes: Pass2
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=${toolsPath} --with-sysroot=${rootPath} --target=${chrootSystemTarget} --disable-nls --enable-gprofng=no --disable-werror --enable-new-dtags --enable-default-hash-style=gnu {{--enable-multilib|--disable-multilib}}
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr --build=${triplet} --host=${chrootSystemTarget} --disable-nls --enable-shared --enable-gprofng=no --disable-werror --enable-64-bit-bfd --enable-new-dtags --enable-default-hash-style=gnu {{--enable-multilib|--disable-multilib}}
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --enable-gold --enable-ld=default --enable-plugins --enable-shared --enable-gprofng={{yes|no}} --disable-werror --enable-64-bit-bfd --with-system-zlib --enable-new-dtags --enable-default-hash-style=gnu {{--enable-multilib|--disable-multilib}}
     phases: Configure

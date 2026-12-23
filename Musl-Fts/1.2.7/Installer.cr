@@ -4,13 +4,14 @@ class Target < ISM::Software
         super
 
         runLocalTool(name: "Bootstrap",
-                path: buildPath)
+                     path: buildPath)
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --sysconfdir=/etc       \
-                                    --mandir=/usr/share/man \
-                                    --localstatedir=/var",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --sysconfdir=/etc       \
+                                 --mandir=/usr/share/man \
+                                 --localstatedir=/var",
+                     path: buildPath)
     end
 
     def build

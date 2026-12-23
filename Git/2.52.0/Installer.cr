@@ -9,11 +9,12 @@ class Target < ISM::Software
     
     def configure
         super
-        runConfigureCommand(arguments:  "--prefix=/usr                  \
-                                    --with-gitconfig=/etc/gitconfig \
-                                    --with-editor=nano              \
-                                    --with-python=\"#{get(variable: "PYTHON")}\"",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                  \
+                                 --with-gitconfig=/etc/gitconfig \
+                                 --with-editor=nano              \
+                                 --with-python=\"#{get(variable: "PYTHON")}\"",
+                     path: buildPath)
     end
 
     def build

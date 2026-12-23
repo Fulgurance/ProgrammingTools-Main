@@ -3,8 +3,9 @@ class Target < ISM::Software
     def configure
         super
 
-        runPythonCommand(   arguments:  "configure.py --bootstrap --verbose",
-                            path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--bootstrap --verbose",
+                     path: buildPath)
     end
     
     def prepareInstallation

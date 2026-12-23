@@ -10,3 +10,14 @@ WEBSITE
     https://github.com/ninja-build/ninja
 DEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.12.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    interpreter: Python
+    location: Source
+    path: configure.py
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --bootstrap --verbose
+    phases: Configure

@@ -9,11 +9,12 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --with-system-readline  \
-                                    --with-python=\"#{get(variable: "PYTHON")}\"",
-                        path:       buildPath,
-                        environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,#{pathDirectory(path: pathDirectory(path: get(variable: "PYTHON")))}/lib"})
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --with-system-readline  \
+                                 --with-python=\"#{get(variable: "PYTHON")}\"",
+                     path: buildPath,
+                     environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,#{pathDirectory(path: pathDirectory(path: get(variable: "PYTHON")))}/lib"})
     end
     
     def build

@@ -10,3 +10,13 @@ WEBSITE
     https://github.com/pkgconf/pkgconf
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-static --disable-doc
+    phases: Configure

@@ -45,10 +45,33 @@ OPTIONS
     dependencies:
         @ProgrammingTools-Main:Binutils>=2.41.0(Pass2)
 ALLOWEDLOCALTOOLS
+    name: Libstdcxx
+    type: Script
+    location: Source
+    path: libstdc++-v3/configure
+    phases: Configure
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: ConfigGuess
     type: Script
     location: Source
     path: config.guess
     checksum: 32b15d9de4b2ee83d9a6dc835b20f76bb9e30b595d53799a77d0dbd11f966c452d254ce64923d4e3f0530a00b058d5a1c86ce3b6ca65139dc4633b812ee14880
     passes: Pass2 Pass3
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --target=${chrootSystemTarget} --prefix=${toolsPath} --with-glibc-version=${glibcVersion} --with-sysroot=${rootPath} --with-newlib --without-headers --enable-default-pie --enable-default-ssp --disable-nls --disable-shared {{--enable-multilib --with-multilib-list=${multilibList}|--disable-multilib}} --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv --disable-libstdcxx --enable-languages=c,c++
+    phases: Configure
+    tool: Libstdcxx
+    sequence: --host=${chrootSystemTarget} --build=${triplet} --prefix=${rootPath}/usr {{--enable-multilib|--disable-multilib}} --disable-nls --disable-libstdcxx-pch --with-gxx-include-dir=${toolsPath}${chrootSystemTarget}/include/c++/${version}
+    phases: Configure
+    tool: Configure
+    sequence: --build=${triplet} --host=${chrootSystemTarget} --target=${chrootSystemTarget} LDFLAGS_FOR_TARGET=-L${buildPath}/${chrootSystemTarget}/libgcc --prefix=/usr --with-build-sysroot=${rootPath} --enable-default-pie --enable-default-ssp --disable-nls {{--enable-multilib --with-multilib-list=${multilibList}|--disable-multilib}} --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libsanitizer --disable-libssp --disable-libvtv --enable-languages=c,c++
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr LD=ld --enable-languages=c,c++ --enable-default-pie --enable-host-pie --enable-default-ssp {{--enable-multilib --with-multilib-list=${multilibList}|--disable-multilib}} --disable-bootstrap --disable-fixincludes --with-system-zlib
     phases: Configure

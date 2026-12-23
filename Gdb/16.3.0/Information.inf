@@ -22,3 +22,13 @@ OPTIONS
     description: Enable valgrind support
     dependencies:
         @Utilities-Main:Valgrind>=3.21.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --with-system-readline --with-python="${python}"
+    phases: Configure

@@ -4,10 +4,11 @@ class Target < ISM::Software
         super
 
         runLocalTool(name: "Bootstrap",
-                path: buildPath)
+                     path: buildPath)
 
-        runConfigureCommand(arguments:  "--prefix=/usr",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr",
+                     path: buildPath)
     end
 
     def build

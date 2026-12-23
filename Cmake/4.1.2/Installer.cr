@@ -3,14 +3,15 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                      \
-                                    --system-libs                       \
-                                    --mandir=/share/man                 \
-                                    --no-system-jsoncpp                 \
-                                    --no-system-cppdap                  \
-                                    --no-system-librhash                \
-                                    #{option(name: "Qtbase") ? "--qt-gui" : ""}",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                      \
+                                 --system-libs                       \
+                                 --mandir=/share/man                 \
+                                 --no-system-jsoncpp                 \
+                                 --no-system-cppdap                  \
+                                 --no-system-librhash                \
+                                 #{option(name: "Qtbase") ? "--qt-gui" : ""}",
+                     path: buildPath)
     end
 
     def build

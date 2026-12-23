@@ -15,18 +15,20 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=/usr                      \
-                                        --host=#{chrootSystemTarget} \
-                                        --disable-warnings                  \
-                                        --enable-shared                     \
-                                        --enable-static",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                      \
+                                     --host=#{chrootSystemTarget} \
+                                     --disable-warnings                  \
+                                     --enable-shared                     \
+                                     --enable-static",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr                      \
-                                        --disable-warnings                  \
-                                        --enable-shared                     \
-                                        --enable-static",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                      \
+                                     --disable-warnings                  \
+                                     --enable-shared                     \
+                                     --enable-static",
+                         path: buildPath)
         end
     end
 

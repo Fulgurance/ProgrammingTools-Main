@@ -20,44 +20,47 @@ class Target < ISM::Software
         gprofng = (usingGlibc ? "yes" : "no")
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=#{toolsPath}     \
-                                        --with-sysroot=#{rootPath} \
-                                        --target=#{chrootSystemTarget}   \
-                                        --disable-nls                           \
-                                        --enable-gprofng=no                     \
-                                        --disable-werror                        \
-                                        --enable-new-dtags                      \
-                                        --enable-default-hash-style=gnu         \
-                                        #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=#{toolsPath}     \
+                                     --with-sysroot=#{rootPath} \
+                                     --target=#{chrootSystemTarget}   \
+                                     --disable-nls                           \
+                                     --enable-gprofng=no                     \
+                                     --disable-werror                        \
+                                     --enable-new-dtags                      \
+                                     --enable-default-hash-style=gnu         \
+                                     #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
+                         path: buildPath)
         elsif option(name: "Pass2")
-            runConfigureCommand(arguments:  "--prefix=/usr                                                  \
-                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
-                                        --host=#{chrootSystemTarget}                             \
-                                        --disable-nls                                                   \
-                                        --enable-shared                                                 \
-                                        --enable-gprofng=no                                             \
-                                        --disable-werror                                                \
-                                        --enable-64-bit-bfd                                             \
-                                        --enable-new-dtags                                              \
-                                        --enable-default-hash-style=gnu                                 \
-                                        #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                                                  \
+                                     --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
+                                     --host=#{chrootSystemTarget}                             \
+                                     --disable-nls                                                   \
+                                     --enable-shared                                                 \
+                                     --enable-gprofng=no                                             \
+                                     --disable-werror                                                \
+                                     --enable-64-bit-bfd                                             \
+                                     --enable-new-dtags                                              \
+                                     --enable-default-hash-style=gnu                                 \
+                                     #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr                          \
-                                        --sysconfdir=/etc                       \
-                                        --enable-gold                           \
-                                        --enable-ld=default                     \
-                                        --enable-plugins                        \
-                                        --enable-shared                         \
-                                        --enable-gprofng=#{gprofng}             \
-                                        --disable-werror                        \
-                                        --enable-64-bit-bfd                     \
-                                        --with-system-zlib                      \
-                                        --enable-new-dtags                      \
-                                        --enable-default-hash-style=gnu         \
-                                        #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                          \
+                                     --sysconfdir=/etc                       \
+                                     --enable-gold                           \
+                                     --enable-ld=default                     \
+                                     --enable-plugins                        \
+                                     --enable-shared                         \
+                                     --enable-gprofng=#{gprofng}             \
+                                     --disable-werror                        \
+                                     --enable-64-bit-bfd                     \
+                                     --with-system-zlib                      \
+                                     --enable-new-dtags                      \
+                                     --enable-default-hash-style=gnu         \
+                                     #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}",
+                         path: buildPath)
         end
     end
 

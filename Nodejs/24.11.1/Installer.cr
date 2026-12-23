@@ -3,14 +3,15 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                                  \
-                                    #{option(name: "C-Ares") ? "--shared-cares" : ""}     \
-                                    #{option(name: "Libuv") ? "--shared-libuv" : ""}      \
-                                    --shared-openssl                                \
-                                    #{option(name: "Nghttp2") ? "--shared-nghttp2" : ""}  \
-                                    --shared-zlib                                   \
-                                    --with-intl=system-icu",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                                  \
+                                 #{option(name: "C-Ares") ? "--shared-cares" : ""}     \
+                                 #{option(name: "Libuv") ? "--shared-libuv" : ""}      \
+                                 --shared-openssl                                \
+                                 #{option(name: "Nghttp2") ? "--shared-nghttp2" : ""}  \
+                                 --shared-zlib                                   \
+                                 --with-intl=system-icu",
+                     path: buildPath)
     end
     
     def build

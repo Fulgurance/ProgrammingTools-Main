@@ -53,3 +53,13 @@ OPTIONS
     description: Enable io-socket-openssl support
     dependencies:
         @NetworkingLibraries-Main:Io-Socket-Openssl>=2.83.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --with-gitconfig=/etc/gitconfig --with-editor=nano --with-python="${python}"
+    phases: Configure

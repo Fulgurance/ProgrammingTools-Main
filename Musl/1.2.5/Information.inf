@@ -27,3 +27,16 @@ OPTIONS
         Implementation:Linux-Api-Headers>=0.0.0
 COMPONENTS
     name: C-Library
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --host=${chrootSystemTarget} --disable-warnings --enable-shared --enable-static
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr --disable-warnings --enable-shared --enable-static
+    phases: Configure

@@ -33,3 +33,5 @@ PROVIDEDENVIRONMENT
     name: MESON
     value: /usr/bin/meson
     operation: set
+LANGUAGEPACKAGE
+    Python
