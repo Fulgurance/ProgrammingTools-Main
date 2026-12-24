@@ -10,7 +10,7 @@ WEBSITE
     https://www.gnu.org/software/binutils/
 DEPENDENCIES
     Component:C-Library
-    @Utilities-Main:File>=5.45.0
+    @Utilities-Main:File>=5.45
     @Utilities-Main:Flex>=2.6.4
     @ProgrammingTools-Main:Pkgconf>=2.3.0
     @BaseLibraries-Main:Zlib>=1.2.13

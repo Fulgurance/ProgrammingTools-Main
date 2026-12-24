@@ -1,0 +1,14 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: 13
+    releases:
+        13.2.0
+
+    name: 15
+    releases:
+        15.2.0
+
+    name: 16
+    releases:
+        16.3.0

@@ -27,12 +27,12 @@ OPTIONS
     name: Openssh
     description: Enable openssh support
     dependencies:
-        @NetworkingSoftwares-Main:Openssh>=9.4.0+p1
+        @NetworkingSoftwares-Main:Openssh>=9.4p1
 
     name: Pcre2
     description: Enable pcre2 support
     dependencies:
-        @BaseLibraries-Main:Pcre2>=10.42.0
+        @BaseLibraries-Main:Pcre2>=10.42
 
     name: Subversion
     description: Enable subversion support

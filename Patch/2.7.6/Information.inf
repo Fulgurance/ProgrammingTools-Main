@@ -14,9 +14,9 @@ DEPENDENCIES
     @ProgrammingTools-Main:Gcc>=14.2.0
     Component:C-Library
     @Utilities-Main:Coreutils>=9.3.0
-    @Utilities-Main:Grep>=3.11.0
+    @Utilities-Main:Grep>=3.11
     @ProgrammingTools-Main:Make>=4.4.1
-    @Utilities-Main:Sed>=4.9.0
+    @Utilities-Main:Sed>=4.9
     @Utilities-Main:Attr>=2.5.2
 OPTIONS
     name: Pass1

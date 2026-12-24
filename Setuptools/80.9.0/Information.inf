@@ -12,14 +12,14 @@ OPTIONS
     name: Python-3.12
     description: Enable python-3.12 support
     dependencies:
-        @ProgrammingLanguages-Main:Python>=3.12.0 ~ <3.13.0
-        @ProgrammingTools-Main:Pip>=24.2.0(Python-3.12)
+        @ProgrammingLanguages-Main:Python[3.12]>=3.12.0
+        @ProgrammingTools-Main:Pip>=24.2(Python-3.12)
 
     name: Python-3.13
     description: Enable python-3.13 support
     dependencies:
-        @ProgrammingLanguages-Main:Python>=3.13.0 ~ <3.14.0
-        @ProgrammingTools-Main:Pip>=24.2.0(Python-3.13)
+        @ProgrammingLanguages-Main:Python[3.13]>=3.13.0
+        @ProgrammingTools-Main:Pip>=24.2(Python-3.13)
 OPTIONGROUPS
     name: Python
     minimum: 1

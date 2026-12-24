@@ -1,0 +1,10 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: 24
+    releases:
+        24.0.1
+
+    name: 25
+    releases:
+        25.0.1

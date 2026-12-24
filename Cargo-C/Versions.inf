@@ -1,0 +1,8 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: Main
+    releases:
+        0.10.7+cargo-0.84.0
+        0.10.10
+        0.10.18+cargo-0.92.0

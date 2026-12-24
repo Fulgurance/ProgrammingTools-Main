@@ -1,0 +1,22 @@
+NAME
+    Nasm
+VERSION
+    3.01
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Assembles x86 and x86-64 source code into object files and flat binary images.
+WEBSITE
+    https://nasm.us/
+DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

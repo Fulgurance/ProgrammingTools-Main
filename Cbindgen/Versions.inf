@@ -1,0 +1,9 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: Main
+    releases:
+        0.24.3
+        0.26.0
+        0.27.0
+        0.29.0

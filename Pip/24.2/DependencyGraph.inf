@@ -1,0 +1,5 @@
+FORMATVERSION
+    2
+BRANCHES
+@ProgrammingLanguages-Main:Python	[3.12]>=3.12.0	3.12.7,3.13.0	3.12.7	82d52319f4808f72f1b2cee1d157f8d1d3636f4c593f3d7c468a2a3375d9b79010edc2ff732516d5ae6adadc6471086b777f9affe4daf99372f07c54fc0cff17
+@ProgrammingLanguages-Main:Python	[3.13]>=3.13.0	3.12.7,3.13.0	3.13.0	bc7da44f8e488f41be84de2cdbfde64f4a36b50dbd603c2382262bfc41bab63d496e03e02351bde9d76a37fee61175dfc5fe2e71dcdec1bab0572bdf60595c34

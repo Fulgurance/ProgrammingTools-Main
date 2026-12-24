@@ -1,0 +1,22 @@
+NAME
+    Autoconf
+VERSION
+    2.72
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Generates portable configuration scripts that detect build tools and system features.
+WEBSITE
+    https://www.gnu.org/software/autoconf/
+DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --program-suffix=2.72
+    phases: Configure

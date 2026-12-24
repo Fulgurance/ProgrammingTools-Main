@@ -1,0 +1,12 @@
+NAME
+    Cargo-C
+VERSION
+    0.10.18+cargo-0.92.0
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Builds Rust libraries with C-compatible interfaces and installs their development files.
+WEBSITE
+    https://github.com/lu-zero/cargo-c
+DEPENDENCIES
+    @ProgrammingLanguages-Main:Rust>=1.98.0
