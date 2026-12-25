@@ -1,0 +1,12 @@
+NAME
+    Extra-Cmake-Modules
+VERSION
+    6.33.0
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Extends CMake with reusable build modules and dependency checks for KDE projects.
+WEBSITE
+    https://invent.kde.org/frameworks/extra-cmake-modules
+DEPENDENCIES
+    @ProgrammingTools-Main:Cmake>=3.30.5
