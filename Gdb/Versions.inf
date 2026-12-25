@@ -8,6 +8,7 @@ VERSIONS
     name: 15
     releases:
         15.2.0
+        15.2
 
     name: 16
     releases:
