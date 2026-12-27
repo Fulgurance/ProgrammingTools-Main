@@ -1,32 +1,21 @@
 class Target < ISM::Software
 
-    def download
-        super
-
-        if option(name: "Pass1") || option(name: "Pass3")
-            downloadAddition(software: "@BaseLibraries-Main:Mpfr")
-            downloadAddition(software: "@BaseLibraries-Main:Gmp")
-            downloadAddition(software: "@BaseLibraries-Main:Mpc")
-        end
-    end
-
     def prepare
         @buildDirectory = true
         super
 
         if option(name: "Pass1") || option(name: "Pass3")
-            mpfrVersion = "#{softwareVersion(fullName: "@BaseLibraries-Main:Mpfr")}"
-            gmpVersion = "#{softwareVersion(fullName: "@BaseLibraries-Main:Gmp")}"
-            mpcVersion = "#{softwareVersion(fullName: "@BaseLibraries-Main:Mpc")}"
+            moveFile(
+                path: additionalSource(file: "Mpfr-4.2.2.tar.xz"),
+                newPath: "#{sourcePath}/mpfr")
 
-            moveFile(   path: "#{workPath}/Mpfr-#{mpfrVersion}",
-                        newPath: "#{sourcePath}/mpfr")
+            moveFile(
+                path: additionalSource(file: "Gmp-6.3.0.tar.xz"),
+                newPath: "#{sourcePath}/gmp")
 
-            moveFile(   path: "#{workPath}/Gmp-#{gmpVersion}",
-                        newPath: "#{sourcePath}/gmp")
-
-            moveFile(   path: "#{workPath}/Mpc-#{mpcVersion}",
-                        newPath: "#{sourcePath}/mpc")
+            moveFile(
+                path: additionalSource(file: "Mpc-1.3.1.tar.xz"),
+                newPath: "#{sourcePath}/mpc")
         end
 
         if architecture(architecture: "x86_64")
