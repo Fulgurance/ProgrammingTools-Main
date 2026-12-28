@@ -10,6 +10,7 @@ FILES
     sectionCaseSensitive: false
     includes:
         keyword: include
+
         keyword: includeIf
     creatable: true
     entries:

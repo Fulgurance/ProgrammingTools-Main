@@ -12,10 +12,15 @@ DEPENDENCIES
     @Utilities-Main:Which>=2.21
 BUILDDEPENDENCIES
     @Utilities-Main:Which>=2.21
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: C-Ares

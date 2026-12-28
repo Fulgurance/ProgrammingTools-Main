@@ -10,20 +10,33 @@ WEBSITE
     https://www.gnu.org/software/diffutils/
 DEPENDENCIES
     @Shells-Main:Bash>=5.2.37
+
     Component:C-Library
+
     @Utilities-Main:Coreutils>=9.3.0
+
     @Utilities-Main:Gettext>=0.22.5
+
     @Utilities-Main:Grep>=3.11
+
     @Utilities-Main:Sed>=4.9
 BUILDDEPENDENCIES
     @Shells-Main:Bash>=5.2.37
+
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @Utilities-Main:Coreutils>=9.3.0
+
     @Utilities-Main:Gettext>=0.22.5
+
     @Utilities-Main:Grep>=3.11
+
     @Utilities-Main:Sed>=4.9
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -41,6 +54,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -52,6 +66,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr gl_cv_func_strcasecmp_works=y --host=${targetTriplet} --build=${triplet}
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr
     phases: Configure

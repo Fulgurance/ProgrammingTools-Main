@@ -12,9 +12,13 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass3)
 BUILDDEPENDENCIES
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
@@ -42,7 +46,9 @@ COMPONENTS
     name: C-Library
 PROVIDES
     name: Argp
+
     name: Fts
+
     name: Obstack
 LOCALEGENERATOR
     localedef
@@ -52,6 +58,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -63,6 +70,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet} --enable-kernel=5.4 --disable-nscd --with-headers=${targetPath}/usr/include {{--enable-multi-arch|}} libc_cv_slibdir=/usr/lib
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr --disable-werror --enable-kernel=5.4 --disable-nscd --enable-stack-protector=strong --with-headers=/usr/include {{--enable-multi-arch|}} libc_cv_slibdir=/usr/lib
     phases: Configure

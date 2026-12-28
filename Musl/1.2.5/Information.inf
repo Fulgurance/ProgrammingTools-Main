@@ -12,9 +12,13 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass3)
 BUILDDEPENDENCIES
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
@@ -50,6 +54,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet} --disable-warnings --enable-shared --enable-static
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr --disable-warnings --enable-shared --enable-static
     phases: Configure

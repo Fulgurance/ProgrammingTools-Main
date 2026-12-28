@@ -10,14 +10,21 @@ WEBSITE
     https://www.gnu.org/software/dejagnu/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+
     @Utilities-Main:Expect>=5.45.4
 BUILDDEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+
     @Utilities-Main:Expect>=5.45.4
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
