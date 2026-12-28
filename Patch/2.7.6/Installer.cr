@@ -6,7 +6,7 @@ class Target < ISM::Software
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                      \
-                                     --host=#{chrootSystemTarget} \
+                                     --host=#{targetTriplet} \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}",
                          path: buildPath)
         else

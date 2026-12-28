@@ -10,6 +10,12 @@ WEBSITE
     https://sourceware.org/glibc/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+BUILDDEPENDENCIES
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support
@@ -25,6 +31,13 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         Implementation:Linux-Api-Headers>=5.4.0
+    buildDependencies:
+        Implementation:Linux-Api-Headers>=5.4.0
+        @Shells-Main:Bash
+        @ProgrammingTools-Main:Binutils
+        @Utilities-Main:Coreutils
+        @ProgrammingTools-Main:Gcc
+        @ProgrammingTools-Main:Make
 COMPONENTS
     name: C-Library
 PROVIDES
@@ -48,7 +61,7 @@ ALLOWEDLOCALTOOLS
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr --host=${chrootSystemTarget} --build=${triplet} --enable-kernel=5.4 --disable-nscd --with-headers=${rootPath}/usr/include {{--enable-multi-arch|}} libc_cv_slibdir=/usr/lib
+    sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet} --enable-kernel=5.4 --disable-nscd --with-headers=${targetPath}/usr/include {{--enable-multi-arch|}} libc_cv_slibdir=/usr/lib
     phases: Configure
     tool: Configure
     sequence: --prefix=/usr --disable-werror --enable-kernel=5.4 --disable-nscd --enable-stack-protector=strong --with-headers=/usr/include {{--enable-multi-arch|}} libc_cv_slibdir=/usr/lib

@@ -22,8 +22,8 @@ class Target < ISM::Software
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
                          arguments: "--prefix=#{toolsPath}     \
-                                     --with-sysroot=#{rootPath} \
-                                     --target=#{chrootSystemTarget}   \
+                                     --with-sysroot=#{targetPath} \
+                                     --target=#{targetTriplet}   \
                                      --disable-nls                           \
                                      --enable-gprofng=no                     \
                                      --disable-werror                        \
@@ -35,7 +35,7 @@ class Target < ISM::Software
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                                                  \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
-                                     --host=#{chrootSystemTarget}                             \
+                                     --host=#{targetTriplet}                             \
                                      --disable-nls                                                   \
                                      --enable-shared                                                 \
                                      --enable-gprofng=no                                             \

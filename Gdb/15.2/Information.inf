@@ -11,16 +11,28 @@ WEBSITE
 DEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
     @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
+    @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Six
     description: Enable six support
     active: true
     dependencies:
         @PythonLibraries-Main:Six>=1.16.0
+    buildDependencies:
+        @PythonLibraries-Main:Six>=1.16.0
 
     name: Valgrind
     description: Enable valgrind support
     dependencies:
+        @Utilities-Main:Valgrind>=3.21.0
+    buildDependencies:
         @Utilities-Main:Valgrind>=3.21.0
 ALLOWEDLOCALTOOLS
     name: Configure

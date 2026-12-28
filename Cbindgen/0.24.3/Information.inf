@@ -10,3 +10,5 @@ WEBSITE
     https://github.com/eqrion/cbindgen
 DEPENDENCIES
     @ProgrammingLanguages-Main:Rust>=1.71.1
+BUILDDEPENDENCIES
+    @ProgrammingLanguages-Main:Rust>=1.71.1

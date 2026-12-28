@@ -69,10 +69,10 @@ class Target < ISM::Software
 
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
-                         arguments: "--target=#{chrootSystemTarget}                                                                  \
+                         arguments: "--target=#{targetTriplet}                                                                  \
                                      --prefix=#{toolsPath}                                                                      \
                                      --with-glibc-version=#{glibcVersion}                                                                    \
-                                     --with-sysroot=#{rootPath}                                                                 \
+                                     --with-sysroot=#{targetPath}                                                                 \
                                      --with-newlib                                                                                           \
                                      --without-headers                                                                                       \
                                      --enable-default-pie                                                                                    \
@@ -91,22 +91,22 @@ class Target < ISM::Software
                          path: buildPath)
         elsif option(name: "Pass2")
             runLocalTool(name: "Libstdcxx",
-                         arguments: "--host=#{chrootSystemTarget}                                \
+                         arguments: "--host=#{targetTriplet}                                \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}                                          \
-                                     --prefix=#{rootPath}/usr                               \
+                                     --prefix=#{targetPath}/usr                               \
                                      #{option(name: "Multilib") ? "--enable-multilib" : "--disable-multilib"}  \
                                      --disable-nls                                                       \
                                      --disable-libstdcxx-pch                                             \
-                                     --with-gxx-include-dir=#{toolsPath}#{chrootSystemTarget}/include/c++/#{version}",
+                                     --with-gxx-include-dir=#{toolsPath}#{targetTriplet}/include/c++/#{version}",
                          path: buildPath)
         elsif option(name: "Pass3")
             runLocalTool(name: "Configure",
                          arguments: "--build=#{getLocalToolOutput(name: "ConfigGuess")}                                                                             \
-                                     --host=#{chrootSystemTarget}                                                                     \
-                                     --target=#{chrootSystemTarget}                                                                   \
-                                     LDFLAGS_FOR_TARGET=-L#{buildPath}/#{chrootSystemTarget}/libgcc                          \
+                                     --host=#{targetTriplet}                                                                     \
+                                     --target=#{targetTriplet}                                                                   \
+                                     LDFLAGS_FOR_TARGET=-L#{buildPath}/#{targetTriplet}/libgcc                          \
                                      --prefix=/usr                                                                                           \
-                                     --with-build-sysroot=#{rootPath}                                                           \
+                                     --with-build-sysroot=#{targetPath}                                                           \
                                      --enable-default-pie                                                                                    \
                                      --enable-default-ssp                                                                                    \
                                      --disable-nls                                                                                           \
@@ -148,13 +148,13 @@ class Target < ISM::Software
             runMakeCommand( arguments:  "DESTDIR=#{stagingPath} install",
                         path:       buildPath)
 
-            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{version}/include/limits.h",
+            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{targetTriplet}/#{version}/include/limits.h",
                                     fromPath:   sourcePath + "/gcc/limitx.h")
 
-            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{version}/include/limits.h",
+            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{targetTriplet}/#{version}/include/limits.h",
                                     fromPath:   sourcePath + "/gcc/glimits.h")
 
-            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{chrootSystemTarget}/#{version}/include/limits.h",
+            appendFromFile( path:       "#{stagingPath}#{toolsPath}lib/gcc/#{targetTriplet}/#{version}/include/limits.h",
                                     fromPath:   sourcePath + "/gcc/limity.h")
         elsif option(name: "Pass2")
             runMakeCommand( arguments:  "DESTDIR=#{stagingPath} install",
@@ -176,7 +176,7 @@ class Target < ISM::Software
                         path:   "#{stagedPath}usr/lib/cpp",
                         type:   :symbolicLink)
 
-            createSymlink(   target: "/usr/libexec/gcc/#{systemTarget}/#{version}/liblto_plugin.so",
+            createSymlink(   target: "/usr/libexec/gcc/#{triplet}/#{version}/liblto_plugin.so",
                         path:   "#{stagedPath}usr/lib/bfd-plugins/liblto_plugin.so",
                         type:   :symbolicLinkByOverwrite)
         end

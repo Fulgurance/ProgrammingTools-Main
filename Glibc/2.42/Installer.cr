@@ -6,7 +6,7 @@ class Target < ISM::Software
 
         if option(name: "Pass1")
             createSymlink(   target: "ld-linux-x86-64.so.2",
-                        path:   "#{rootPath}/lib64/ld-lsb-x86-64.so.3",
+                        path:   "#{targetPath}/lib64/ld-lsb-x86-64.so.3",
                         type:   :symbolicLinkByOverwrite)
         end
     end
@@ -17,11 +17,11 @@ class Target < ISM::Software
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                                                          \
-                                     --host=#{chrootSystemTarget}                                     \
+                                     --host=#{targetTriplet}                                     \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}                                      \
                                      --enable-kernel=5.4                                                     \
                                      --disable-nscd                                                          \
-                                     --with-headers=#{rootPath}/usr/include                     \
+                                     --with-headers=#{targetPath}/usr/include                     \
                                      #{option(name: "32Bits") || option(name: "x32Bits") ? "--enable-multi-arch" : ""}   \
                                         libc_cv_slibdir=/usr/lib",
                          path: buildPath)

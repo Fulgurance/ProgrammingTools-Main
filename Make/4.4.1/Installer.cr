@@ -7,7 +7,7 @@ class Target < ISM::Software
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                      \
                                      --without-guile                     \
-                                     --host=#{chrootSystemTarget} \
+                                     --host=#{targetTriplet} \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}",
                          path: buildPath)
         else

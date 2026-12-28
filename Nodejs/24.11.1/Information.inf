@@ -10,25 +10,40 @@ WEBSITE
     https://nodejs.org
 DEPENDENCIES
     @Utilities-Main:Which>=2.21
+BUILDDEPENDENCIES
+    @Utilities-Main:Which>=2.21
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: C-Ares
     description: Enable C-Ares support
     dependencies:
+        @NetworkingLibraries-Main:C-Ares>=1.19.1
+    buildDependencies:
         @NetworkingLibraries-Main:C-Ares>=1.19.1
 
     name: Icu
     description: Enable icu support
     dependencies:
         @BaseLibraries-Main:Icu>=73.2.0
+    buildDependencies:
+        @BaseLibraries-Main:Icu>=73.2.0
 
     name: Libuv
     description: Enable libuv support
     dependencies:
         @BaseLibraries-Main:Libuv>=1.46.0
+    buildDependencies:
+        @BaseLibraries-Main:Libuv>=1.46.0
 
     name: Nghttp2
     description: Enable nghttp2 support
     dependencies:
+        @NetworkingLibraries-Main:Nghttp2>=1.55.1
+    buildDependencies:
         @NetworkingLibraries-Main:Nghttp2>=1.55.1
 PROVIDEDENVIRONMENT
     name: NODE

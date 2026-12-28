@@ -6,7 +6,7 @@ class Target < ISM::Software
 
         if option(name: "Pass1")
             createSymlink(   target: "ld-musl-x86_64.so.1",
-                        path:   "#{rootPath}/lib64/ld-lsb-x86-64.so.3",
+                        path:   "#{targetPath}/lib64/ld-lsb-x86-64.so.3",
                         type:   :symbolicLinkByOverwrite)
         end
     end
@@ -17,7 +17,7 @@ class Target < ISM::Software
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                      \
-                                     --host=#{chrootSystemTarget} \
+                                     --host=#{targetTriplet} \
                                      --disable-warnings                  \
                                      --enable-shared                     \
                                      --enable-static",

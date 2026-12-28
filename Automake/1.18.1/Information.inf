@@ -10,6 +10,13 @@ WEBSITE
     https://www.gnu.org/software/automake/
 DEPENDENCIES
     @ProgrammingTools-Main:Autoconf>=2.71
+BUILDDEPENDENCIES
+    @ProgrammingTools-Main:Autoconf>=2.71
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script

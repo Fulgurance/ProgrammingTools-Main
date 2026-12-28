@@ -7,7 +7,7 @@ class Target < ISM::Software
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                              \
                                         gl_cv_func_strcasecmp_works=y               \
-                                     --host=#{chrootSystemTarget}   \
+                                     --host=#{targetTriplet}   \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}",
                          path: buildPath)
         else

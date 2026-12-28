@@ -11,11 +11,23 @@ WEBSITE
 DEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
     @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
+    @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
+    @SystemBase-Main:SystemBase>=0.2.0
+    @ProgrammingTools-Main:Autoconf
+    @ProgrammingTools-Main:Automake
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Curl
     description: Enable curl support to use Git over http, https, ftp or ftps
     active: true
     dependencies:
+        @NetworkingLibraries-Main:Curl>=8.2.1
+    buildDependencies:
         @NetworkingLibraries-Main:Curl>=8.2.1
 
     name: Gnupg
@@ -23,35 +35,49 @@ OPTIONS
     active: true
     dependencies:
         @SecuritySoftwares-Main:Gnupg>=2.4.3
+    buildDependencies:
+        @SecuritySoftwares-Main:Gnupg>=2.4.3
 
     name: Openssh
     description: Enable openssh support
     dependencies:
+        @NetworkingSoftwares-Main:Openssh>=9.4p1
+    buildDependencies:
         @NetworkingSoftwares-Main:Openssh>=9.4p1
 
     name: Pcre2
     description: Enable pcre2 support
     dependencies:
         @BaseLibraries-Main:Pcre2>=10.42
+    buildDependencies:
+        @BaseLibraries-Main:Pcre2>=10.42
 
     name: Subversion
     description: Enable subversion support
     dependencies:
+        @ProgrammingTools-Main:Subversion>=1.14.2
+    buildDependencies:
         @ProgrammingTools-Main:Subversion>=1.14.2
 
     name: Tk
     description: Enable tk support
     dependencies:
         @GraphicsLibraries-Main:Tk>=8.6.13
+    buildDependencies:
+        @GraphicsLibraries-Main:Tk>=8.6.13
 
     name: Valgrind
     description: Enable valgrind support
     dependencies:
         @Utilities-Main:Valgrind>=3.21.0
+    buildDependencies:
+        @Utilities-Main:Valgrind>=3.21.0
 
     name: Io-Socket-Openssl
     description: Enable io-socket-openssl support
     dependencies:
+        @NetworkingLibraries-Main:Io-Socket-Openssl>=2.83.0
+    buildDependencies:
         @NetworkingLibraries-Main:Io-Socket-Openssl>=2.83.0
 ALLOWEDLOCALTOOLS
     name: Configure
