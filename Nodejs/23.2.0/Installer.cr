@@ -11,20 +11,20 @@ class Target < ISM::Software
                                  #{option(name: "Nghttp2") ? "--shared-nghttp2" : ""}  \
                                  --shared-zlib                                   \
                                  --with-intl=system-icu",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createSymlink(   target: "node",
                     path:   "#{stagedPath}usr/share/doc/#{versionName}",

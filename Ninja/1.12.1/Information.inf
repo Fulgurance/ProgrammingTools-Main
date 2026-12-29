@@ -10,11 +10,8 @@ WEBSITE
     https://github.com/ninja-build/ninja
 BUILDDEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.12.0
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @ProgrammingTools-Main:Gcc
 ALLOWEDLOCALTOOLS
     name: Configure

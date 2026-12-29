@@ -10,35 +10,21 @@ WEBSITE
     https://www.gnu.org/software/binutils/
 DEPENDENCIES
     Component:C-Library
-
     @Utilities-Main:File>=5.45
-
     @Utilities-Main:Flex>=2.6.4
-
     @BaseLibraries-Main:Zlib>=1.2.13
-
     @Archivers-Main:Zstd>=1.5.6
 BUILDDEPENDENCIES
     Component:C-Library
-
     @Utilities-Main:File>=5.45
-
     @Utilities-Main:Flex>=2.6.4
-
     @ProgrammingTools-Main:Pkgconf>=2.3.0
-
     @BaseLibraries-Main:Zlib>=1.2.13
-
     @Archivers-Main:Zstd>=1.5.6
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Multilib
@@ -91,3 +77,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc --enable-gold --enable-ld=default --enable-plugins --enable-shared --enable-gprofng={{yes|no}} --disable-werror --enable-64-bit-bfd --with-system-zlib --enable-new-dtags --enable-default-hash-style=gnu {{--enable-multilib|--disable-multilib}}
     phases: Configure
+PROVIDES
+    name: ElfInspection

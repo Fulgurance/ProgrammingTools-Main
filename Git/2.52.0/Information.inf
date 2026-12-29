@@ -10,25 +10,16 @@ WEBSITE
     https://git-scm.com/
 DEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
-
     @SystemBase-Main:SystemBase>=0.2.0
 BUILDDEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
-
     @SystemBase-Main:SystemBase>=0.2.0
-
     @ProgrammingTools-Main:Autoconf
-
     @ProgrammingTools-Main:Automake
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Curl

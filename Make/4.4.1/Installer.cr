@@ -9,25 +9,25 @@ class Target < ISM::Software
                                      --without-guile                     \
                                      --host=#{targetTriplet} \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         end
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

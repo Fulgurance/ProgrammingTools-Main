@@ -1,7 +1,6 @@
 class Target < ISM::Software
 
     def prepare
-        @buildDirectory = true
         super
 
         if option(name: "Pass2")

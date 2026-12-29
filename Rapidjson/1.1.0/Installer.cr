@@ -1,10 +1,5 @@
 class Target < ISM::Software
     
-    def prepare
-        @buildDirectory = true
-        super
-    end
-    
     def configure
         super
 
@@ -16,7 +11,7 @@ class Target < ISM::Software
                                     -DRAPIDJSON_BUILD_EXAMPLES=OFF          \
                                     -DRAPIDJSON_BUILD_TESTS=OFF             \
                                     -DRAPIDJSON_BUILD_THIRDPARTY_GTEST=OFF  \
-                                    ..",
+                                    #{sourcePath}",
                         path:       buildPath)
     end
 

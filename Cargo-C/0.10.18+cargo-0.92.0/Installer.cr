@@ -6,7 +6,7 @@ class Target < ISM::Software
         usingGlibc = component(name: "C-Library") == "Glibc"
 
         runCargoCommand(arguments:  "build --release --frozen",
-                        path:       buildPath,
+                        path:       inSourceBuildPath,
                         environment:    {   "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
                                             "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1",
                                             "RUSTFLAGS" => (usingGlibc ? "" : "-C target-feature=-crt-static")})
@@ -17,16 +17,16 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}usr/bin/")
 
-        copyFile(   path: "#{buildPath}/target/release/cargo-capi",
+        copyFile(   path: "#{inSourceBuildPath}/target/release/cargo-capi",
                     targetPath: "#{stagedPath}usr/bin/cargo-capi")
 
-        copyFile(   path: "#{buildPath}/target/release/cargo-cbuild",
+        copyFile(   path: "#{inSourceBuildPath}/target/release/cargo-cbuild",
                     targetPath: "#{stagedPath}usr/bin/cargo-cbuild")
 
-        copyFile(   path: "#{buildPath}/target/release/cargo-cinstall",
+        copyFile(   path: "#{inSourceBuildPath}/target/release/cargo-cinstall",
                     targetPath: "#{stagedPath}usr/bin/cargo-cinstall")
 
-        copyFile(   path: "#{buildPath}/target/release/cargo-ctest",
+        copyFile(   path: "#{inSourceBuildPath}/target/release/cargo-ctest",
                     targetPath: "#{stagedPath}usr/bin/cargo-ctest")
     end
 

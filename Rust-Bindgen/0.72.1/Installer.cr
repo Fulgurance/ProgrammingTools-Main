@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         runCargoCommand(arguments:  "build --release --frozen",
-                        path:       buildPath)
+                        path:       inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -12,7 +12,7 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}usr/bin/")
 
-        copyFile(   path: "#{buildPath}/target/release/bindgen",
+        copyFile(   path: "#{inSourceBuildPath}/target/release/bindgen",
                     targetPath: "#{stagedPath}usr/bin/bindgen")
     end
 

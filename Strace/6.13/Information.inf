@@ -12,23 +12,14 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 BUILDDEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
-
     @Utilities-Main:Grep
-
     @Utilities-Main:Sed
-
     @Utilities-Main:Gawk
-
     @ProgrammingTools-Main:Pkgconf
 ALLOWEDLOCALTOOLS
     name: Configure
@@ -40,3 +31,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --enable-mpers=no --enable-bundled=yes --disable-gcc-Werror --without-libunwind --without-libdw --without-libselinux
     phases: Configure
+PROVIDES
+    name: SystemCallTracing

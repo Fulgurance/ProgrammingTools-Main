@@ -1,12 +1,19 @@
 class Target < ISM::Software
 
+    def prepare
+        super
+
+        moveFile(path: additionalSource(file: "OpenJdk-Binaries-24.0.1.tar.xz"),
+                 newPath: "#{workspacePath}/OpenJdk-Binaries-#{version}")
+    end
+
     def configure
         super
 
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr                                  \
                                  --with-stdc++lib=dynamic                        \
-                                 --with-boot-jdk=../OpenJdk-Binaries-#{version}  \
+                                 --with-boot-jdk=#{workspacePath}/OpenJdk-Binaries-#{version}  \
                                  --disable-ccache                                \
                                  --disable-precompiled-headers                   \
                                  --disable-warnings-as-errors                    \
@@ -19,14 +26,14 @@ class Target < ISM::Software
                                  --with-zlib=system                              \
                                  --enable-unlimited-crypto                       \
                                  --with-harfbuzz=system",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
         runMakeCommand( arguments: "images",
-                    path: buildPath)
+                    path: inSourceBuildPath)
     end
 
     def prepareInstallation
@@ -34,7 +41,7 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}/opt")
 
-        moveFile(   path: "#{buildPath}/build/*/images/jdk",
+        moveFile(   path: "#{inSourceBuildPath}/build/*/images/jdk",
                     newPath: "#{stagedPath}/opt/jdk-#{version}")
 
         createSymlink(   target: "/etc/pki/tls/java/cacerts",

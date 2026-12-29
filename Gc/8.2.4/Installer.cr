@@ -8,24 +8,24 @@ class Target < ISM::Software
                                  --enable-cplusplus  \
                                  --disable-static    \
                                  --disable-doc",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}usr/share/man/man3")
 
-        moveFile(   path: "#{buildPath}doc/gc.man",
+        moveFile(   path: "#{inSourceBuildPath}/doc/gc.man",
                     newPath: "#{stagedPath}usr/share/man/man3/gc_malloc.3")
     end
 

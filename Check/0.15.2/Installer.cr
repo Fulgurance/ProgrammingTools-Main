@@ -5,20 +5,20 @@ class Target < ISM::Software
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr  \
                                  --disable-static",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "docdir=/usr/share/doc/check-0.15.2 DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

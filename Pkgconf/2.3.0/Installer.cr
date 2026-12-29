@@ -7,20 +7,20 @@ class Target < ISM::Software
                      arguments: "--prefix=/usr      \
                                  --disable-static    \
                                  --disable-doc",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createSymlink(   target: "pkgconf",
                     path:   "#{stagedPath}/usr/bin/pkg-config",

@@ -10,37 +10,22 @@ WEBSITE
     https://openjdk.org/
 DEPENDENCIES
     @GraphicsLibraries-Main:FreeType>=2.13.3(Harfbuzz)
-
     @GraphicsLibraries-Main:Giflib>=5.2.2
-
     @GraphicsLibraries-Main:Libpng>=1.6.44
-
     @Utilities-Main:Lcms2>=2.16
-
     @BaseLibraries-Main:Zlib>=1.3.1
-
     @Utilities-Main:Cups>=2.4.11
 BUILDDEPENDENCIES
     @GraphicsLibraries-Main:FreeType>=2.13.3(Harfbuzz)
-
     @GraphicsLibraries-Main:Giflib>=5.2.2
-
     @GraphicsLibraries-Main:Libpng>=1.6.44
-
     @Utilities-Main:Lcms2>=2.16
-
     @BaseLibraries-Main:Zlib>=1.3.1
-
     @Utilities-Main:Cups>=2.4.11
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 PROVIDEDENVIRONMENT
     name: JAVA_HOME
@@ -65,5 +50,8 @@ ALLOWEDLOCALTOOLS
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr --with-stdc++lib=dynamic --with-boot-jdk=../OpenJdk-Binaries-${version} --disable-ccache --disable-precompiled-headers --disable-warnings-as-errors --enable-full-docs=no --with-freetype=system --with-libjpeg=system --with-giflib=system --with-libpng=system --with-lcms=system --with-zlib=system --enable-unlimited-crypto --with-harfbuzz=system
+    sequence: --prefix=/usr --with-stdc++lib=dynamic --with-boot-jdk=${workspacePath}/OpenJdk-Binaries-${version} --disable-ccache --disable-precompiled-headers --disable-warnings-as-errors --enable-full-docs=no --with-freetype=system --with-libjpeg=system --with-giflib=system --with-libpng=system --with-lcms=system --with-zlib=system --enable-unlimited-crypto --with-harfbuzz=system
     phases: Configure
+ADDITIONALSOURCES
+    file: OpenJdk-Binaries-25.0.1.tar.xz
+    extract: true

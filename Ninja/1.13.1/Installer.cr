@@ -5,7 +5,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Configure",
                      arguments: "--bootstrap --verbose",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -13,17 +13,17 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}/usr/bin/")
 
-        copyFile(   path: "#{buildPath}/ninja",
+        copyFile(   path: "#{inSourceBuildPath}/ninja",
                     targetPath: "#{stagedPath}/usr/bin/")
 
         createDirectory(path: "#{stagedPath}/usr/share/bash-completion/completions/ninja")
 
-        copyFile(   path: "#{buildPath}/misc/bash-completion",
+        copyFile(   path: "#{inSourceBuildPath}/misc/bash-completion",
                     targetPath: "#{stagedPath}/usr/share/bash-completion/completions/ninja")
 
         createDirectory(path: "#{stagedPath}/usr/share/zsh/site-functions/_ninja")
 
-        copyFile(   path: "#{buildPath}/misc/zsh-completion",
+        copyFile(   path: "#{inSourceBuildPath}/misc/zsh-completion",
                     targetPath: "#{stagedPath}/usr/share/zsh/site-functions/_ninja")
     end
 

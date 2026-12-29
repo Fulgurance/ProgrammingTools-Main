@@ -5,19 +5,19 @@ class Target < ISM::Software
 
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr --enable-mpers=no --enable-bundled=yes --disable-gcc-Werror --without-libunwind --without-libdw --without-libselinux",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
-        runMakeCommand(arguments: "DESTDIR=#{stagedPath} install", path: buildPath)
+        runMakeCommand(arguments: "DESTDIR=#{stagedPath} install", path: inSourceBuildPath)
     end
 
 end
