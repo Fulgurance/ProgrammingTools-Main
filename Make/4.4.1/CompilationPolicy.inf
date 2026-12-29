@@ -86,9 +86,9 @@ CONFIGURE
         waitid
         write
     mmap:
-        protections: PROT_NONE PROT_READ PROT_WRITE PROT_EXEC
+        protections: PROT_NONE, PROT_READ, PROT_WRITE, PROT_EXEC
     mprotect:
-        protections: PROT_NONE PROT_READ PROT_WRITE PROT_EXEC
+        protections: PROT_NONE, PROT_READ, PROT_WRITE, PROT_EXEC
 BUILD
     command: Make
     passes: Normal
@@ -154,9 +154,9 @@ BUILD
         wait4
         write
     mmap:
-        protections: PROT_NONE PROT_READ PROT_WRITE PROT_EXEC
+        protections: PROT_NONE, PROT_READ, PROT_WRITE, PROT_EXEC
     mprotect:
-        protections: PROT_NONE PROT_READ PROT_WRITE PROT_EXEC
+        protections: PROT_NONE, PROT_READ, PROT_WRITE, PROT_EXEC
 PREPAREINSTALLATION
     command: Make
     passes: Normal
@@ -213,6 +213,6 @@ PREPAREINSTALLATION
         wait4
         write
     mmap:
-        protections: PROT_NONE PROT_READ PROT_WRITE PROT_EXEC
+        protections: PROT_NONE, PROT_READ, PROT_WRITE, PROT_EXEC
     mprotect:
-        protections: PROT_NONE PROT_READ PROT_WRITE PROT_EXEC
+        protections: PROT_NONE, PROT_READ, PROT_WRITE, PROT_EXEC

@@ -93,7 +93,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: config.guess
     checksum: 32b15d9de4b2ee83d9a6dc835b20f76bb9e30b595d53799a77d0dbd11f966c452d254ce64923d4e3f0530a00b058d5a1c86ce3b6ca65139dc4633b812ee14880
-    passes: Pass2 Pass3
+    passes: Pass2, Pass3
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
@@ -114,12 +114,12 @@ ALLOWEDARGUMENTS
 ADDITIONALSOURCES
     file: Mpfr-4.2.2.tar.xz
     extract: true
-    passes: Pass1 Pass3
+    passes: Pass1, Pass3
 
     file: Gmp-6.3.0.tar.xz
     extract: true
-    passes: Pass1 Pass3
+    passes: Pass1, Pass3
 
     file: Mpc-1.3.1.tar.xz
     extract: true
-    passes: Pass1 Pass3
+    passes: Pass1, Pass3
