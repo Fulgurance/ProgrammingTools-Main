@@ -89,3 +89,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --with-gitconfig=/etc/gitconfig --with-editor=nano --with-python="${python}"
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

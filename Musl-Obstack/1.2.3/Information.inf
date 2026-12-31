@@ -35,3 +35,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

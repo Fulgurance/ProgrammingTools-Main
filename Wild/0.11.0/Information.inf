@@ -1,0 +1,31 @@
+NAME
+    Wild
+VERSION
+    0.11.0
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Links ELF programs and shared libraries with Wild.
+WEBSITE
+    https://github.com/wild-linker/wild
+DEPENDENCIES
+    Component:C-Library
+    @ProgrammingTools-Main:Gcc
+    @Archivers-Main:Zstd
+    @BaseLibraries-Main:Zlib
+BUILDDEPENDENCIES
+    Component:C-Library
+    @ProgrammingTools-Main:Gcc
+    @Archivers-Main:Zstd
+    @BaseLibraries-Main:Zlib
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @Shells-Main:Bash
+    @ProgrammingLanguages-Main:Rust>=1.100.1
+    @ProgrammingTools-Main:Make
+    @ProgrammingTools-Main:Pkgconf
+COMPONENTS
+    name: Linker
+    linker: Wild
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd

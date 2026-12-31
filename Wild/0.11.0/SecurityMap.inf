@@ -1,0 +1,92 @@
+DEFAULTCONFIGURATION
+    fileUser:       root
+    fileGroup:      root
+    fileMode:       0644
+    directoryUser:  root
+    directoryGroup: root
+    directoryMode:  0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+DESCRIPTORS
+    target:       /bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /etc/init.d/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /etc/local.d/*.start
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /etc/local.d/*.stop
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/libexec/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy

@@ -1,0 +1,31 @@
+NAME
+    Mold
+VERSION
+    3.1.0
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Links ELF programs and shared libraries with Mold.
+WEBSITE
+    https://github.com/rui314/mold
+DEPENDENCIES
+    Component:C-Library
+    @ProgrammingTools-Main:Gcc
+    @Archivers-Main:Zstd
+    @BaseLibraries-Main:Zlib
+BUILDDEPENDENCIES
+    Component:C-Library
+    @ProgrammingTools-Main:Gcc
+    @Archivers-Main:Zstd
+    @BaseLibraries-Main:Zlib
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @Shells-Main:Bash
+    @ProgrammingLanguages-Main:Rust>=1.100.1
+    @ProgrammingTools-Main:Make
+    @ProgrammingTools-Main:Pkgconf
+COMPONENTS
+    name: Linker
+    linker: Mold
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd

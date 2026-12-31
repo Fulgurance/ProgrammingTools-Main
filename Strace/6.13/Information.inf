@@ -33,3 +33,5 @@ ALLOWEDARGUMENTS
     phases: Configure
 PROVIDES
     name: SystemCallTracing
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

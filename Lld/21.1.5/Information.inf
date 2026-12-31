@@ -1,0 +1,33 @@
+NAME
+    Lld
+VERSION
+    21.1.5
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Links object files with the LLVM linker.
+WEBSITE
+    https://lld.llvm.org/
+DEPENDENCIES
+    Component:C-Library
+    @ProgrammingTools-Main:Gcc
+    @Archivers-Main:Zstd
+    @BaseLibraries-Main:Zlib
+    @ProgrammingLanguages-Main:Llvm=21.1.5
+BUILDDEPENDENCIES
+    Component:C-Library
+    @ProgrammingTools-Main:Gcc
+    @Archivers-Main:Zstd
+    @BaseLibraries-Main:Zlib
+    @ProgrammingLanguages-Main:Llvm=21.1.5
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Cmake
+    @ProgrammingTools-Main:Ninja
+    @ProgrammingLanguages-Main:Python
+COMPONENTS
+    name: Linker
+    linker: Lld
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd

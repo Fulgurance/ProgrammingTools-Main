@@ -35,3 +35,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc --mandir=/usr/share/man --localstatedir=/var
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

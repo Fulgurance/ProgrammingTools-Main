@@ -55,3 +55,5 @@ ALLOWEDARGUMENTS
 ADDITIONALSOURCES
     file: OpenJdk-Binaries-25.0.1.tar.xz
     extract: true
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

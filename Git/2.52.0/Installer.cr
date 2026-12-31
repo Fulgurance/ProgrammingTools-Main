@@ -19,13 +19,13 @@ class Target < ISM::Software
 
     def build
         super
-        runMakeCommand(path: inSourceBuildPath)
+        runMakeCommand(path: inSourceBuildPath, environment: {"LDFLAGS_APPEND" => linkerFlags})
     end
     
     def prepareInstallation
         super
         runMakeCommand( arguments:  "perllibdir=/usr/lib/perl5/5.40/site_perl DESTDIR=#{stagedPath} install",
-                    path:       inSourceBuildPath)
+                    path:       inSourceBuildPath, environment: {"LDFLAGS_APPEND" => linkerFlags})
     end
 
 end

@@ -79,3 +79,6 @@ ALLOWEDARGUMENTS
     phases: Configure
 PROVIDES
     name: ElfInspection
+COMPONENTS
+    name: Linker
+    linker: Bfd

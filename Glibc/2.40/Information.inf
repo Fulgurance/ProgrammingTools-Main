@@ -70,3 +70,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --disable-werror --enable-kernel=5.4 --disable-nscd --enable-stack-protector=strong --with-headers=/usr/include {{--enable-multi-arch|}} libc_cv_slibdir=/usr/lib
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd

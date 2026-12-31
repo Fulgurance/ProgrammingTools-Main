@@ -15,3 +15,5 @@ BUILDDEPENDENCIES
     @Utilities-Main:Coreutils
     @ProgrammingTools-Main:Gcc
     @ProgrammingTools-Main:Make
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
