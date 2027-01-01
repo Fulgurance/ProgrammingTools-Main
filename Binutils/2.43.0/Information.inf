@@ -5,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Assembles code, links object files and inspects binaries with GNU development tools.
+    Provides GNU ld.bfd for ISM task compilation, the GNU assembler and binary inspection tools.
 WEBSITE
     https://www.gnu.org/software/binutils/
 DEPENDENCIES
